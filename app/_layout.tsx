@@ -9,6 +9,7 @@ import "react-native-reanimated";
 // Separate RootNavigator so we can access the AuthContext
 function RootNavigator() {
 	const { isLoggedIn } = useAuthContext();
+
 	return (
 		<Stack
 			screenOptions={{

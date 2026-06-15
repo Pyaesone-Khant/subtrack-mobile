@@ -1,14 +1,15 @@
+import { AuthSession } from '@supabase/supabase-js'
 import { createContext, useContext } from 'react'
 
 export type AuthData = {
-    claims?: Record<string, any> | null
+    session?: AuthSession | null
     profile?: any | null
     isLoading: boolean
     isLoggedIn: boolean
 }
 
 export const AuthContext = createContext<AuthData>({
-    claims: undefined,
+    session: undefined,
     profile: undefined,
     isLoading: true,
     isLoggedIn: false,

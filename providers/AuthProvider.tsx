@@ -1,74 +1,53 @@
 import { AuthContext } from "@/hooks/useAuthContext";
 import { supabase } from "@/services/supabase";
+import { AuthSession } from "@supabase/supabase-js";
 import { PropsWithChildren, useEffect, useState } from "react";
 
 export function AuthProvider({ children }: PropsWithChildren) {
-	const [claims, setClaims] = useState<
-		Record<string, any> | undefined | null
-	>();
 	const [profile, setProfile] = useState<any>();
 	const [isLoading, setIsLoading] = useState<boolean>(true);
+	const [session, setSession] = useState<AuthSession | null>(null);
 
-	// Fetch the claims once, and subscribe to auth state changes
 	useEffect(() => {
-		const fetchClaims = async () => {
-			setIsLoading(true);
+		setIsLoading(true);
 
-			const { data, error } = await supabase.auth.getClaims();
-
-			if (error) {
-				console.error("Error fetching claims:", error);
+		// 1. Get initial session. getSession() automatically awaits the asynchronous 
+		// restoration of the session from AsyncStorage/SecureStore.
+		supabase.auth.getSession().then(({ data: { session: initialSession } }) => {
+			setSession(initialSession);
+			if (initialSession?.user) {
+				setProfile(initialSession.user.user_metadata);
+			} else {
+				setProfile(null);
 			}
-
-			setClaims(data?.claims ?? null);
 			setIsLoading(false);
-		};
-
-		fetchClaims();
-
-		const {
-			data: { subscription },
-		} = supabase.auth.onAuthStateChange(async (_event, _session) => {
-			const { data } = await supabase.auth.getClaims();
-			setClaims(data?.claims ?? null);
 		});
 
-		// Cleanup subscription on unmount
+		// 2. Subscribe to subsequent auth state changes
+		const {
+			data: { subscription },
+		} = supabase.auth.onAuthStateChange(async (_event, currentSession) => {
+			setSession(currentSession);
+			if (currentSession?.user) {
+				setProfile(currentSession.user.user_metadata);
+			} else {
+				setProfile(null);
+			}
+			setIsLoading(false);
+		});
+
 		return () => {
 			subscription.unsubscribe();
 		};
 	}, []);
 
-	// Fetch the profile when the claims change
-	useEffect(() => {
-		const fetchProfile = async () => {
-			setIsLoading(true);
-
-			if (claims) {
-				const { data } = await supabase
-					.from("profiles")
-					.select("*")
-					.eq("id", claims?.sub)
-					.single();
-
-				setProfile(data);
-			} else {
-				setProfile(null);
-			}
-
-			setIsLoading(false);
-		};
-
-		fetchProfile();
-	}, [claims]);
-
 	return (
 		<AuthContext.Provider
 			value={{
-				claims,
 				isLoading,
 				profile,
-				isLoggedIn: !!claims,
+				session,
+				isLoggedIn: !!session, // More reliable than relying on profile or claims
 			}}
 		>
 			{children}
