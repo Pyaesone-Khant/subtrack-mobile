@@ -46,9 +46,9 @@ export function AuthProvider({ children }: PropsWithChildren) {
 
 			if (claims) {
 				const { data } = await supabase
-					.from("users")
+					.from("profiles")
 					.select("*")
-					.eq("id", claims.sub)
+					.eq("id", claims?.sub)
 					.single();
 
 				setProfile(data);

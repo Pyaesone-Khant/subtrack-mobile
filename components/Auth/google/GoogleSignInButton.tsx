@@ -62,10 +62,6 @@ export default function GoogleSignInButton() {
 				console.error("onSignInButtonPress - setSession - failed");
 				// sign in/up failed
 			}
-		} else {
-			console.error(
-				"onSignInButtonPress - openAuthSessionAsync - failed",
-			);
 		}
 	}
 
