@@ -1,8 +1,11 @@
 import { SplashScreenController } from "@/components/common/SplashScreenController";
+import { COLORS } from "@/constants";
+import { queryClient } from "@/constants/query-client";
 import { useAuthContext } from "@/hooks/useAuthContext";
 import { AuthProvider } from "@/providers/AuthProvider";
-import { DefaultTheme, ThemeProvider } from "@react-navigation/native";
-import { Stack } from "expo-router";
+import { QueryClientProvider } from "@tanstack/react-query";
+import { useFonts } from "expo-font";
+import { DefaultTheme, Stack, ThemeProvider } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import "react-native-reanimated";
 import "../global.css";
@@ -15,6 +18,10 @@ function RootNavigator() {
 		<Stack
 			screenOptions={{
 				animation: "none",
+				contentStyle: {
+					backgroundColor: COLORS.bg.primary,
+					paddingHorizontal: 20,
+				},
 			}}
 		>
 			<Stack.Protected guard={isLoggedIn}>
@@ -29,13 +36,23 @@ function RootNavigator() {
 }
 
 export default function RootLayout() {
+	const [fontsLoaded, error] = useFonts({
+		"BitcountSingle_Cursive-Light": require("@/assets/fonts/BitcountSingle_Cursive-Light.ttf"),
+		"BitcountSingle_Cursive-Medium": require("@/assets/fonts/BitcountSingle_Cursive-Medium.ttf"),
+		"BitcountSingle_Cursive-Regular": require("@/assets/fonts/BitcountSingle_Cursive-Regular.ttf"),
+	});
+
+	if (!fontsLoaded && !error) return <SplashScreenController />;
+
 	return (
-		<ThemeProvider value={DefaultTheme}>
-			<AuthProvider>
-				<SplashScreenController />
-				<RootNavigator />
-				<StatusBar style="dark" />
-			</AuthProvider>
-		</ThemeProvider>
+		<QueryClientProvider client={queryClient}>
+			<ThemeProvider value={DefaultTheme}>
+				<AuthProvider>
+					<SplashScreenController />
+					<RootNavigator />
+					<StatusBar style="light" />
+				</AuthProvider>
+			</ThemeProvider>
+		</QueryClientProvider>
 	);
 }

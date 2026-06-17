@@ -14,8 +14,14 @@ export function SuspenseFallback() {
 
 export default function RootLayout() {
 	return (
-		<Stack>
-			<Stack.Screen name="index" options={{ headerShown: true }} />
+		<Stack
+			screenOptions={{
+				contentStyle: {
+					backgroundColor: 'transparent',
+				}
+			}}
+		>
+			<Stack.Screen name="index" options={{ headerShown: false }} />
 		</Stack>
 	);
 }
