@@ -1,25 +1,34 @@
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { ScrollView, StyleSheet, View } from "react-native";
 
 import { SignOutButton } from "@/components/Auth/LogoutButton";
-import { useAuthContext } from "@/hooks/useAuthContext";
+import { Dashboard } from "@/components/Home";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function HomeScreen() {
-	const { profile } = useAuthContext();
-
 	return (
-		<ScrollView>
-			<Text>What the fuck!</Text>
-			<View style={styles.titleContainer}>
-				<Text>Welcome!</Text>
-			</View>
-			<View style={styles.stepContainer}>
-				<Text>Username</Text>
-				<Text>{profile?.username}</Text>
-				<Text>Full name</Text>
-				<Text>{profile?.full_name}</Text>
-			</View>
-			<SignOutButton />
-		</ScrollView>
+		<SafeAreaView
+			style={{
+				flex: 1,
+				paddingBottom: 64,
+			}}
+		>
+			<ScrollView
+				contentContainerStyle={{
+					flex: 1,
+					gap: 20,
+				}}
+				bounces={false}
+			>
+				<Dashboard />
+				<View
+					style={{
+						marginTop: "auto",
+					}}
+				>
+					<SignOutButton />
+				</View>
+			</ScrollView>
+		</SafeAreaView>
 	);
 }
 

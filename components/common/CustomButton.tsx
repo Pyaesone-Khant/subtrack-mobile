@@ -15,6 +15,7 @@ interface CustomButtonProps {
 	leftIcon?: React.ReactNode;
 	rightIcon?: React.ReactNode;
 	loading?: boolean;
+	disabled?: boolean;
 }
 
 export function CustomButton({
@@ -25,6 +26,7 @@ export function CustomButton({
 	leftIcon,
 	rightIcon,
 	loading = false,
+	disabled = false,
 }: CustomButtonProps) {
 	return (
 		<TouchableOpacity
@@ -32,24 +34,27 @@ export function CustomButton({
 			onPress={onPress}
 			style={{
 				padding: 12,
-				backgroundColor: COLORS.accent.glow,
+				paddingHorizontal: 24,
+				backgroundColor: COLORS.accent.default,
 				display: "flex",
 				flexDirection: "row",
+				borderWidth: 1,
+				borderColor: COLORS.accent.default,
 				gap: 8,
 				alignItems: "center",
 				justifyContent: "center",
 				borderRadius: 8,
 				...buttonStyle,
 			}}
-			disabled={loading}
+			disabled={disabled || loading}
 		>
-			{loading && <ActivityIndicator color={COLORS.accent.default} />}
+			{loading && <ActivityIndicator color={COLORS.text.white} />}
 			{leftIcon && !loading && leftIcon}
 			<CustomText
 				style={{
 					...labelStyle,
 					color: loading
-						? COLORS.text.muted
+						? COLORS.text.secondary
 						: labelStyle?.color || COLORS.text.white,
 				}}
 			>
