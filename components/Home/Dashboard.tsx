@@ -1,3 +1,4 @@
+import { COLORS } from "@/constants";
 import {
 	getPaymentBgColor,
 	getPaymentLabel,
@@ -7,7 +8,8 @@ import { supabase } from "@/services/supabase";
 import { numberFormatter } from "@/utils/numberFormatter";
 import { useQuery } from "@tanstack/react-query";
 import React from "react";
-import { Text, View } from "react-native";
+import { ScrollView, Text, View } from "react-native";
+import { SignOutButton } from "../Auth/LogoutButton";
 import { CustomText } from "../common";
 
 export function Dashboard() {
@@ -22,10 +24,12 @@ export function Dashboard() {
 	});
 
 	return (
-		<View
-			style={{
+		<ScrollView
+			contentContainerStyle={{
 				gap: 20,
+				flex: 1,
 			}}
+			bounces={false}
 		>
 			<CustomText
 				style={{
@@ -34,11 +38,9 @@ export function Dashboard() {
 			>
 				Dashboard
 			</CustomText>
-
 			<View
 				style={{
-					// flex: 1,
-					gap: 8,
+					gap: 16,
 				}}
 			>
 				<StatsCard title="total revenue">
@@ -46,12 +48,18 @@ export function Dashboard() {
 						{numberFormatter(data?.total_gross_revenue || 0)} MMK
 					</Text>
 				</StatsCard>
-				<StatsCard title="active users">
+				<StatsCard
+					title="active users"
+					description={`${data?.expired_count || 0} expired`}
+				>
 					<Text className="text-text-white text-4xl font-reg">
 						{data?.active_count}
 					</Text>
 				</StatsCard>
-				<StatsCard title="payments">
+				<StatsCard
+					title="payments"
+					description="total payment breakdown"
+				>
 					<View className="flex flex-row flex-wrap gap-2">
 						{data?.payment_split?.map((it) => (
 							<CustomText
@@ -74,13 +82,24 @@ export function Dashboard() {
 						))}
 					</View>
 				</StatsCard>
-				<StatsCard title="total revenue">
+				<StatsCard title="Average Duration">
 					<Text className="text-text-white text-4xl font-reg">
-						{numberFormatter(data?.total_gross_revenue || 0)} MMK
+						{numberFormatter(
+							Number(data?.avg_duration_months.toFixed(1)) || 0,
+						)}{" "}
+						Months
 					</Text>
 				</StatsCard>
 			</View>
-		</View>
+
+			<View
+				style={{
+					marginTop: "auto",
+				}}
+			>
+				<SignOutButton />
+			</View>
+		</ScrollView>
 	);
 }
 
@@ -98,7 +117,12 @@ const StatsCard = ({
 			<CustomText className="font-reg uppercase">{title}</CustomText>
 			{children}
 			{description && (
-				<CustomText className="text-base text-cash-default">
+				<CustomText
+					style={{
+						fontSize: 14,
+						color: COLORS.text.secondary,
+					}}
+				>
 					{description}
 				</CustomText>
 			)}

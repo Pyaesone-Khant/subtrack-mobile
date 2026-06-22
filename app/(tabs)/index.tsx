@@ -1,6 +1,5 @@
-import { ScrollView, StyleSheet, View } from "react-native";
+import { StyleSheet } from "react-native";
 
-import { SignOutButton } from "@/components/Auth/LogoutButton";
 import { Dashboard } from "@/components/Home";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -12,22 +11,7 @@ export default function HomeScreen() {
 				paddingBottom: 64,
 			}}
 		>
-			<ScrollView
-				contentContainerStyle={{
-					flex: 1,
-					gap: 20,
-				}}
-				bounces={false}
-			>
-				<Dashboard />
-				<View
-					style={{
-						marginTop: "auto",
-					}}
-				>
-					<SignOutButton />
-				</View>
-			</ScrollView>
+			<Dashboard />
 		</SafeAreaView>
 	);
 }
