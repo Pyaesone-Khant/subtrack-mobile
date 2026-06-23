@@ -14,3 +14,36 @@ interface DashboardStats {
     avg_duration_months: number;
     payment_split: PaymentSplitStat[];
 }
+
+interface MonthlyReport {
+    id: string;
+    month: string;
+    total_subscriptions: number;
+    total_revenue: number;
+    total_discounts: number;
+    total_expenses: number;
+    net_revenue: number;
+    cash_count: number;
+    kbzpay_count: number;
+    wavepay_count: number;
+    ayapay_count: number;
+    cbpay_count: number;
+    uabpay_count: number;
+    cash_revenue: number;
+    kbzpay_revenue: number;
+    wavepay_revenue: number;
+    ayapay_revenue: number;
+    cbpay_revenue: number;
+    uabpay_revenue: number;
+    split_status: 'pending' | 'split';
+    split_date: string | null;
+    created_at: string;
+    updated_at: string;
+}
+
+interface Shareholder {
+    id: string;
+    name: string;
+    share_percentage: number;
+    created_at: string;
+}

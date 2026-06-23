@@ -1,9 +1,5 @@
-import { Text, View } from "react-native";
+import { Report } from "@/components/Report";
 
 export default function reports() {
-	return (
-		<View>
-			<Text>reports</Text>
-		</View>
-	);
+	return <Report />;
 }

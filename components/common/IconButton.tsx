@@ -27,13 +27,14 @@ export function IconButton({
 				display: "flex",
 				alignItems: "center",
 				justifyContent: "center",
+				opacity: props.disabled ? 0.4 : 1,
 			}}
 			{...props}
 		>
 			{React.cloneElement(children, {
 				color: COLORS.text.primary,
-				style: [children.props.style, { color: COLORS.text.primary }],
 				size: 16,
+				...children.props,
 			})}
 		</TouchableOpacity>
 	);
