@@ -1,16 +1,18 @@
+import { CustomText, ScreenTitle, ScreenWrapper } from "@/components/common";
 import { COLORS } from "@/constants";
 import {
 	getPaymentBgColor,
 	getPaymentLabel,
 	getPaymentTagColor,
 } from "@/constants/payments";
+import { useGetMonthlyReports } from "@/hooks/query-hooks/useReport";
 import { supabase } from "@/services/supabase";
 import { numberFormatter } from "@/utils/numberFormatter";
 import { useQuery } from "@tanstack/react-query";
 import React from "react";
-import { ScrollView, Text, View } from "react-native";
+import { ActivityIndicator, Text, View } from "react-native";
 import { SignOutButton } from "../Auth/LogoutButton";
-import { CustomText } from "../common";
+import { YearlyReport } from "../Report/YearlyReport";
 
 export function Dashboard() {
 	const { data, isLoading } = useQuery({
@@ -23,26 +25,29 @@ export function Dashboard() {
 		staleTime: 6 * 60 * 60 * 1000,
 	});
 
-	return (
-		<ScrollView
-			contentContainerStyle={{
-				gap: 20,
-				flex: 1,
-			}}
-			bounces={false}
-		>
-			<CustomText
+	const { data: reports = [], isLoading: isReportsLoading } =
+		useGetMonthlyReports();
+	if (isLoading || isReportsLoading)
+		return (
+			<ActivityIndicator
 				style={{
-					fontSize: 28,
+					flex: 1,
 				}}
-			>
-				Dashboard
-			</CustomText>
+				size={"large"}
+				color={COLORS.accent.default}
+			/>
+		);
+
+	return (
+		<ScreenWrapper>
+			<ScreenTitle title="Dashboard" />
 			<View
 				style={{
 					gap: 16,
 				}}
 			>
+				<YearlyReport reports={reports} />
+
 				<StatsCard title="total revenue">
 					<Text className="text-text-white text-4xl font-reg">
 						{numberFormatter(data?.total_gross_revenue || 0)} MMK
@@ -94,12 +99,12 @@ export function Dashboard() {
 
 			<View
 				style={{
-					marginTop: "auto",
+					marginTop: 24,
 				}}
 			>
 				<SignOutButton />
 			</View>
-		</ScrollView>
+		</ScreenWrapper>
 	);
 }
 

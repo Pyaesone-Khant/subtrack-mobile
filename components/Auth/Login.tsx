@@ -1,7 +1,7 @@
+import { CustomText } from "@/components/common";
 import { COLORS } from "@/constants";
 import { View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { CustomText } from "../common";
 import GoogleSignInButton from "./google/GoogleSignInButton";
 import { LoginForm } from "./Login/LoginForm";
 

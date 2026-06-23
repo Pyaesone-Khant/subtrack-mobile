@@ -1,9 +1,14 @@
+import {
+	CustomButton,
+	CustomModal,
+	CustomText,
+	IconButton,
+} from "@/components/common";
 import { COLORS } from "@/constants";
 import { supabase } from "@/services/supabase";
 import { AntDesign } from "@expo/vector-icons";
 import { useState } from "react";
 import { View } from "react-native";
-import { CustomButton, CustomModal, CustomText, IconButton } from "../common";
 
 export function SignOutButton() {
 	const [opened, setOpened] = useState(false);
