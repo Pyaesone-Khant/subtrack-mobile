@@ -1,25 +1,11 @@
 import { COLORS } from "@/constants";
-import { useGetPlanStats } from "@/hooks/query-hooks/usePricingPlan";
 import { numberFormatter } from "@/utils/numberFormatter";
 import { Dimensions, View } from "react-native";
 import { PieChart } from "react-native-chart-kit";
-import { CustomText, ScreenLoader } from "../common";
+import { CustomText } from "../common";
 
-export function PlanStatsChart() {
-	const { data, isLoading } = useGetPlanStats();
+export function PlanStatsChart({ data }: { data: PlanStats[] }) {
 	const screenWidth = Dimensions.get("window").width;
-
-	if (isLoading)
-		return (
-			<View
-				style={{
-					height: screenWidth,
-				}}
-			>
-				<ScreenLoader />
-			</View>
-		);
-
 	// Define visually distinct colors for the different plans
 	const chartColors = [
 		COLORS.accent.default,
