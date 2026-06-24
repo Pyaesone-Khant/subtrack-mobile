@@ -1,3 +1,4 @@
+import { COLORS } from "@/constants";
 import {
 	useGetPlanStats,
 	useGetPricingPlans,
@@ -6,8 +7,8 @@ import { AntDesign } from "@expo/vector-icons";
 import { router } from "expo-router";
 import { View } from "react-native";
 import {
-	CustomButton,
 	Divider,
+	IconButton,
 	ScreenLoader,
 	ScreenTitle,
 	ScreenWrapper,
@@ -22,7 +23,17 @@ export function Plans() {
 
 	return (
 		<ScreenWrapper>
-			<ScreenTitle title="Plans" />
+			<ScreenTitle
+				title="Plans"
+				extra={
+					<IconButton
+						onPress={() => router.push(`/plans/plan-form`)}
+						backgroundColor={COLORS.accent.default}
+					>
+						<AntDesign name="plus" size={18} />
+					</IconButton>
+				}
+			/>
 
 			{isLoading || planStatsLoading ? (
 				<ScreenLoader />
@@ -35,24 +46,6 @@ export function Plans() {
 					<PlanStatsChart data={planStats} />
 
 					<Divider />
-					<View
-						style={{
-							alignItems: "flex-end",
-						}}
-					>
-						<CustomButton
-							onPress={() => router.push(`/plans/plan-form`)}
-							leftIcon={
-								<AntDesign name="plus-circle" size={15} />
-							}
-							buttonStyle={{
-								paddingBlock: 8,
-							}}
-						>
-							Add New
-						</CustomButton>
-					</View>
-
 					<View
 						style={{
 							gap: 8,

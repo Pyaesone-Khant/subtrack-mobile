@@ -10,6 +10,7 @@ type ScreenTitleProps = {
 	hasBackButton?: boolean;
 	ViewProps?: Omit<ViewProps, "children">;
 	TextProps?: Omit<TextProps, "children">;
+	extra?: React.ReactElement<any>;
 };
 
 export function ScreenTitle({
@@ -17,6 +18,7 @@ export function ScreenTitle({
 	hasBackButton = false,
 	ViewProps,
 	TextProps,
+	extra,
 }: ScreenTitleProps) {
 	return (
 		<View
@@ -24,30 +26,41 @@ export function ScreenTitle({
 			style={[
 				{
 					backgroundColor: COLORS.bg.primary,
-					paddingBottom: 8,
+					paddingBottom: 16,
 					flexDirection: "row",
 					alignItems: "center",
-					gap: 16,
+					gap: 12,
 				},
 				ViewProps?.style,
 			]}
 		>
-			{hasBackButton && (
-				<IconButton onPress={router.back} size={10}>
-					<Octicons name="chevron-left" size={24} />
-				</IconButton>
-			)}
-			<CustomText
-				{...TextProps}
-				style={[
-					{
-						fontSize: 28,
-					},
-					TextProps?.style,
-				]}
+			<View
+				style={{
+					flexDirection: "row",
+					alignItems: "center",
+					gap: 16,
+					flex: 1,
+				}}
 			>
-				{title}
-			</CustomText>
+				{hasBackButton && (
+					<IconButton onPress={router.back} size={10}>
+						<Octicons name="chevron-left" size={24} />
+					</IconButton>
+				)}
+				<CustomText
+					{...TextProps}
+					style={[
+						{
+							fontSize: 28,
+						},
+						TextProps?.style,
+					]}
+				>
+					{title}
+				</CustomText>
+			</View>
+
+			{extra && extra}
 		</View>
 	);
 }

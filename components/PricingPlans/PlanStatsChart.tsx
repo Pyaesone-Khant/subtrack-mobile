@@ -98,9 +98,21 @@ export function PlanStatsChart({ data }: { data: PlanStats[] }) {
 					</View>
 				</View>
 			) : (
-				<CustomText className="text-center text-text-muted mt-4">
-					No plan statistics available.
-				</CustomText>
+				<View
+					style={{
+						height: screenWidth / 2,
+						justifyContent: "center",
+						alignItems: "center",
+					}}
+				>
+					<CustomText
+						style={{
+							color: COLORS.text.secondary,
+						}}
+					>
+						No plan statistics available.
+					</CustomText>
+				</View>
 			)}
 		</View>
 	);

@@ -92,31 +92,3 @@ export default function RootLayout() {
 		</Tabs>
 	);
 }
-
-// const screenOptions={{
-// 				headerShown: false,
-// 				tabBarActiveTintColor: COLORS.accent.default,
-// 				tabBarInactiveTintColor: COLORS.text.muted,
-// 				tabBarStyle: {
-// 					position: "absolute",
-// 					borderTopColor: COLORS.border.default,
-// 					borderTopWidth: StyleSheet.hairlineWidth,
-// 					elevation: 0,
-// 					backgroundColor: "transparent",
-// 				},
-// 				tabBarBackground: () => (
-// 					<BlurView
-// 						tint="dark"
-// 						intensity={80}
-// 						style={StyleSheet.absoluteFill}
-// 					/>
-// 				),
-// 				tabBarLabelStyle: {
-// 					fontSize: 10,
-// 					fontWeight: "500",
-// 					marginBottom: Platform.OS === "ios" ? 0 : 4,
-// 				},
-// 				tabBarIconStyle: {
-// 					marginTop: 4,
-// 				},
-// 			}}
