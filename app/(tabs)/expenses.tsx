@@ -1,9 +1,5 @@
-import { Text, View } from "react-native";
+import { Expenses } from "@/components/Expense";
 
 export default function expenses() {
-	return (
-		<View>
-			<Text>expenses</Text>
-		</View>
-	);
+	return <Expenses />;
 }
