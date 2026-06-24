@@ -1,4 +1,9 @@
-import { CustomText, ScreenTitle, ScreenWrapper } from "@/components/common";
+import {
+	CustomText,
+	ScreenLoader,
+	ScreenTitle,
+	ScreenWrapper,
+} from "@/components/common";
 import { COLORS } from "@/constants";
 import {
 	getPaymentBgColor,
@@ -10,7 +15,7 @@ import { supabase } from "@/services/supabase";
 import { numberFormatter } from "@/utils/numberFormatter";
 import { useQuery } from "@tanstack/react-query";
 import React from "react";
-import { ActivityIndicator, Text, View } from "react-native";
+import { Text, View } from "react-native";
 import { SignOutButton } from "../Auth/LogoutButton";
 import { YearlyReport } from "../Report/YearlyReport";
 
@@ -27,83 +32,84 @@ export function Dashboard() {
 
 	const { data: reports = [], isLoading: isReportsLoading } =
 		useGetMonthlyReports();
-	if (isLoading || isReportsLoading)
-		return (
-			<ActivityIndicator
-				style={{
-					flex: 1,
-				}}
-				size={"large"}
-				color={COLORS.accent.default}
-			/>
-		);
 
 	return (
 		<ScreenWrapper>
 			<ScreenTitle title="Dashboard" />
-			<View
-				style={{
-					gap: 16,
-				}}
-			>
-				<YearlyReport reports={reports} />
+			{isLoading || isReportsLoading ? (
+				<ScreenLoader />
+			) : (
+				<View>
+					<View
+						style={{
+							gap: 16,
+						}}
+					>
+						<YearlyReport reports={reports} />
 
-				<StatsCard title="total revenue">
-					<Text className="text-text-white text-4xl font-reg">
-						{numberFormatter(data?.total_gross_revenue || 0)} MMK
-					</Text>
-				</StatsCard>
-				<StatsCard
-					title="active users"
-					description={`${data?.expired_count || 0} expired`}
-				>
-					<Text className="text-text-white text-4xl font-reg">
-						{data?.active_count}
-					</Text>
-				</StatsCard>
-				<StatsCard
-					title="payments"
-					description="total payment breakdown"
-				>
-					<View className="flex flex-row flex-wrap gap-2">
-						{data?.payment_split?.map((it) => (
-							<CustomText
-								key={it.payment_method}
-								style={{
-									color: getPaymentTagColor(
-										it.payment_method,
-									),
-									backgroundColor: getPaymentBgColor(
-										it.payment_method,
-									),
-									paddingBlock: 4,
-									paddingHorizontal: 12,
-									borderRadius: 6,
-								}}
-							>
-								{numberFormatter(it.count || 0)}{" "}
-								{getPaymentLabel(it.payment_method)}
-							</CustomText>
-						))}
+						<StatsCard title="total revenue">
+							<Text className="text-text-white text-4xl font-reg">
+								{numberFormatter(
+									data?.total_gross_revenue || 0,
+								)}{" "}
+								MMK
+							</Text>
+						</StatsCard>
+						<StatsCard
+							title="active users"
+							description={`${data?.expired_count || 0} expired`}
+						>
+							<Text className="text-text-white text-4xl font-reg">
+								{data?.active_count}
+							</Text>
+						</StatsCard>
+						<StatsCard
+							title="payments"
+							description="total payment breakdown"
+						>
+							<View className="flex flex-row flex-wrap gap-2">
+								{data?.payment_split?.map((it) => (
+									<CustomText
+										key={it.payment_method}
+										style={{
+											color: getPaymentTagColor(
+												it.payment_method,
+											),
+											backgroundColor: getPaymentBgColor(
+												it.payment_method,
+											),
+											paddingBlock: 4,
+											paddingHorizontal: 12,
+											borderRadius: 6,
+										}}
+									>
+										{numberFormatter(it.count || 0)}{" "}
+										{getPaymentLabel(it.payment_method)}
+									</CustomText>
+								))}
+							</View>
+						</StatsCard>
+						<StatsCard title="Average Duration">
+							<Text className="text-text-white text-4xl font-reg">
+								{numberFormatter(
+									Number(
+										data?.avg_duration_months.toFixed(1),
+									) || 0,
+								)}{" "}
+								Months
+							</Text>
+						</StatsCard>
 					</View>
-				</StatsCard>
-				<StatsCard title="Average Duration">
-					<Text className="text-text-white text-4xl font-reg">
-						{numberFormatter(
-							Number(data?.avg_duration_months.toFixed(1)) || 0,
-						)}{" "}
-						Months
-					</Text>
-				</StatsCard>
-			</View>
 
-			<View
-				style={{
-					marginTop: 24,
-				}}
-			>
-				<SignOutButton />
-			</View>
+					<View
+						style={{
+							marginTop: 24,
+						}}
+					>
+						<SignOutButton />
+					</View>
+				</View>
+			)}
 		</ScreenWrapper>
 	);
 }
