@@ -80,3 +80,8 @@ interface MonthlyPrice {
     price: number;
     created_at: string;
 }
+
+interface PlanStats {
+    plan_months: number;
+    subscription_count: number;
+}

@@ -59,3 +59,17 @@ export function useDeletePricingPlan() {
         },
     });
 }
+
+export const useGetPlanStats = () => {
+    return useQuery({
+        queryKey: ["get-plan-stats"],
+        queryFn: async () => {
+            const { data, error } = await supabase.rpc("get_plan_stats");
+
+            if (error) throw error;
+
+            return data as PlanStats[]
+        },
+        staleTime: 6 * 60 * 60 * 1000
+    })
+}

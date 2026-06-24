@@ -4,10 +4,12 @@ import { router } from "expo-router";
 import { View } from "react-native";
 import {
 	CustomButton,
+	Divider,
 	ScreenLoader,
 	ScreenTitle,
 	ScreenWrapper,
 } from "../common";
+import { PlanStatsChart } from "./PlanStatsChart";
 import { PricingPlanCard } from "./PricingPlanCard";
 
 export function Plans() {
@@ -17,43 +19,53 @@ export function Plans() {
 		<ScreenWrapper>
 			<ScreenTitle title="Plans" />
 
-			{isLoading ? (
-				<ScreenLoader />
-			) : (
-				<View
-					style={{
-						gap: 20,
-					}}
-				>
+			<View
+				style={{
+					gap: 24,
+				}}
+			>
+				<PlanStatsChart />
+
+				<Divider />
+
+				{isLoading ? (
+					<ScreenLoader />
+				) : (
 					<View
 						style={{
-							alignItems: "flex-end",
+							gap: 20,
 						}}
 					>
-						<CustomButton
-							onPress={() => router.push(`/plans/plan-form`)}
-							leftIcon={
-								<AntDesign name="plus-circle" size={15} />
-							}
-							buttonStyle={{
-								paddingBlock: 8,
+						<View
+							style={{
+								alignItems: "flex-end",
 							}}
 						>
-							Add New
-						</CustomButton>
-					</View>
+							<CustomButton
+								onPress={() => router.push(`/plans/plan-form`)}
+								leftIcon={
+									<AntDesign name="plus-circle" size={15} />
+								}
+								buttonStyle={{
+									paddingBlock: 8,
+								}}
+							>
+								Add New
+							</CustomButton>
+						</View>
 
-					<View
-						style={{
-							gap: 8,
-						}}
-					>
-						{plans?.map((it) => (
-							<PricingPlanCard key={it.id} pricingPlan={it} />
-						))}
+						<View
+							style={{
+								gap: 8,
+							}}
+						>
+							{plans?.map((it) => (
+								<PricingPlanCard key={it.id} pricingPlan={it} />
+							))}
+						</View>
 					</View>
-				</View>
-			)}
+				)}
+			</View>
 		</ScreenWrapper>
 	);
 }
