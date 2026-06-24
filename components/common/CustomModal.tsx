@@ -57,7 +57,7 @@ export function CustomModal({
 					>
 						<CustomText
 							style={{
-								fontSize: 18,
+								fontSize: 20,
 							}}
 						>
 							{title}

@@ -1,9 +1,4 @@
-import {
-	CustomButton,
-	CustomModal,
-	CustomText,
-	IconButton,
-} from "@/components/common";
+import { CustomButton, CustomModal, CustomText } from "@/components/common";
 import { COLORS } from "@/constants";
 import { supabase } from "@/services/supabase";
 import { AntDesign } from "@expo/vector-icons";
@@ -45,80 +40,48 @@ export function SignOutButton() {
 			>
 				Logout
 			</CustomButton>
-			<CustomModal visible={opened}>
+			<CustomModal
+				visible={opened}
+				title="Logout"
+				onClose={() => setOpened(false)}
+			>
 				<View
 					style={{
-						backgroundColor: COLORS.bg.card,
-						padding: 20,
-						width: "100%",
-						borderRadius: 20,
-						shadowOffset: {
-							width: 2,
-							height: 2,
-						},
-						shadowColor: COLORS.accent.hover,
-						shadowOpacity: 0.2,
-						shadowRadius: 12,
+						gap: 12,
+						paddingTop: 20,
 					}}
 				>
+					<CustomText>Are you sure you want to logout?</CustomText>
 					<View
 						style={{
+							flexDirection: "row",
 							gap: 12,
+							marginTop: 12,
+							justifyContent: "flex-end",
 						}}
 					>
-						<View
-							style={{
-								flexDirection: "row",
-								justifyContent: "space-between",
-								alignItems: "center",
+						<CustomButton
+							buttonStyle={{
+								backgroundColor: "transparent",
+								paddingBlock: 8,
 							}}
-						>
-							<CustomText
-								style={{
-									fontSize: 24,
-								}}
-							>
-								Logout?
-							</CustomText>
-							<IconButton onPress={() => setOpened(false)}>
-								<AntDesign name="close" />
-							</IconButton>
-						</View>
-						<CustomText>
-							Are you sure you want to logout?
-						</CustomText>
-
-						<View
-							style={{
-								flexDirection: "row",
-								gap: 12,
-								marginTop: 12,
-								justifyContent: "flex-end",
+							labelStyle={{
+								color: COLORS.accent.default,
 							}}
+							onPress={() => setOpened(false)}
+							disabled={loading}
 						>
-							<CustomButton
-								buttonStyle={{
-									backgroundColor: "transparent",
-									paddingBlock: 8,
-								}}
-								labelStyle={{
-									color: COLORS.accent.default,
-								}}
-								onPress={() => setOpened(false)}
-								disabled={loading}
-							>
-								Cancel
-							</CustomButton>
-							<CustomButton
-								buttonStyle={{
-									paddingBlock: 8,
-								}}
-								onPress={onSignOutButtonPress}
-								loading={loading}
-							>
-								Logout
-							</CustomButton>
-						</View>
+							Cancel
+						</CustomButton>
+						<CustomButton
+							buttonStyle={{
+								paddingBlock: 8,
+							}}
+							onPress={onSignOutButtonPress}
+							loading={loading}
+						>
+							Logout
+						</CustomButton>
 					</View>
 				</View>
 			</CustomModal>
