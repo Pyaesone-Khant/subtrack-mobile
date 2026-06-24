@@ -1,4 +1,5 @@
 import { COLORS } from "@/constants";
+import { numberFormatter } from "@/utils/numberFormatter";
 import {
 	Control,
 	Controller,
@@ -37,11 +38,30 @@ export function RHFInput<T extends FieldValues>({
 				fieldState: { error },
 			}) => (
 				<View className="gap-2">
-					<CustomText>{label}:</CustomText>
+					<CustomText>
+						{rules?.required && (
+							<CustomText
+								style={{
+									color: "red",
+								}}
+							>
+								*
+							</CustomText>
+						)}{" "}
+						{label}:
+					</CustomText>
 					<TextInput
 						{...inputProps}
-						value={value}
-						onChangeText={onChange}
+						value={
+							inputProps?.inputMode === "numeric" && value
+								? numberFormatter(Number(value))
+								: value
+						}
+						onChangeText={(value) =>
+							inputProps?.inputMode === "numeric"
+								? onChange(Number(value.replaceAll(",", "")))
+								: onChange(value)
+						}
 						style={{
 							color: error
 								? COLORS.danger.default
@@ -63,7 +83,7 @@ export function RHFInput<T extends FieldValues>({
 								? COLORS.danger.default + "90"
 								: COLORS.text.muted
 						}
-						placeholder={label}
+						placeholder={inputProps?.placeholder || label}
 					/>
 				</View>
 			)}

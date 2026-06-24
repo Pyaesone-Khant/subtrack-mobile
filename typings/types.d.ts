@@ -73,3 +73,10 @@ interface PaymentSplitStat {
     count: number;
     amount: number;
 }
+
+interface MonthlyPrice {
+    id: string;
+    month_count: number;
+    price: number;
+    created_at: string;
+}

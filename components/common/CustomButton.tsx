@@ -18,6 +18,7 @@ interface CustomButtonProps {
 	rightIcon?: React.ReactElement<{ color?: ColorValue }>;
 	loading?: boolean;
 	disabled?: boolean;
+	danger?: boolean;
 }
 
 export function CustomButton({
@@ -29,6 +30,7 @@ export function CustomButton({
 	rightIcon,
 	loading = false,
 	disabled = false,
+	danger = false,
 }: CustomButtonProps) {
 	return (
 		<TouchableOpacity
@@ -37,11 +39,13 @@ export function CustomButton({
 			style={{
 				padding: 12,
 				paddingHorizontal: 24,
-				backgroundColor: COLORS.accent.default,
+				backgroundColor: danger
+					? COLORS.danger.bg
+					: COLORS.accent.default,
 				display: "flex",
 				flexDirection: "row",
 				borderWidth: 1,
-				borderColor: COLORS.accent.default,
+				borderColor: danger ? COLORS.danger.bg : COLORS.accent.default,
 				gap: 8,
 				alignItems: "center",
 				justifyContent: "center",
@@ -55,13 +59,15 @@ export function CustomButton({
 			{leftIcon &&
 				!loading &&
 				React.cloneElement(leftIcon, {
-					color: labelStyle?.color || COLORS.text.white,
+					color: danger
+						? COLORS.danger.default
+						: labelStyle?.color || COLORS.text.white,
 				})}
 			<CustomText
 				style={{
 					...labelStyle,
-					color: loading
-						? COLORS.text.secondary
+					color: danger
+						? COLORS.danger.default
 						: labelStyle?.color || COLORS.text.white,
 				}}
 			>
@@ -69,7 +75,9 @@ export function CustomButton({
 			</CustomText>
 			{rightIcon &&
 				React.cloneElement(rightIcon, {
-					color: labelStyle?.color || COLORS.text.white,
+					color: danger
+						? COLORS.danger.default
+						: labelStyle?.color || COLORS.text.white,
 				})}
 		</TouchableOpacity>
 	);

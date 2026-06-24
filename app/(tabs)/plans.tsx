@@ -1,9 +1,5 @@
-import { Text, View } from "react-native";
+import { Plans } from "@/components/PricingPlans";
 
 export default function plans() {
-	return (
-		<View>
-			<Text>plans</Text>
-		</View>
-	);
+	return <Plans />;
 }

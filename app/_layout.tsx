@@ -33,6 +33,13 @@ function RootNavigator() {
 						animation: "simple_push",
 					}}
 				/>
+				<Stack.Screen
+					name="plans/plan-form"
+					options={{
+						headerShown: false,
+						animation: "simple_push",
+					}}
+				/>
 			</Stack.Protected>
 			<Stack.Protected guard={!isLoggedIn}>
 				<Stack.Screen name="login" options={{ headerShown: false }} />
