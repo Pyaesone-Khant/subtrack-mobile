@@ -9,12 +9,14 @@ export function CustomText({ children, ...props }: CustomTextProps) {
 	return (
 		<Text
 			{...props}
-			style={{
-				fontFamily: "BitcountSingle_Cursive-Medium",
-				fontSize: 16,
-				color: COLORS.text.white,
-				...props.style,
-			}}
+			style={[
+				{
+					fontFamily: "BitcountSingle_Cursive-Medium",
+					fontSize: 16,
+					color: COLORS.text.white,
+				},
+				props.style,
+			]}
 		>
 			{children}
 		</Text>

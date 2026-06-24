@@ -47,3 +47,29 @@ interface Shareholder {
     share_percentage: number;
     created_at: string;
 }
+
+interface RevenueSplit {
+    id: string;
+    report_id: string;
+    shareholder_id: string;
+    shareholder_name: string;
+    share_percentage: number;
+    amount: number;
+    created_at: string;
+}
+
+interface Expense {
+    id: string;
+    description: string;
+    amount: number;
+    date: string;
+    invoice_url?: string | null;
+    created_at: string;
+    updated_at: string;
+}
+
+interface PaymentSplitStat {
+    payment_method: string;
+    count: number;
+    amount: number;
+}

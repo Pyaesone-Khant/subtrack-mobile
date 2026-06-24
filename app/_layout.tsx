@@ -26,6 +26,13 @@ function RootNavigator() {
 		>
 			<Stack.Protected guard={isLoggedIn}>
 				<Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+				<Stack.Screen
+					name="reports/detail"
+					options={{
+						headerShown: false,
+						animation: "simple_push",
+					}}
+				/>
 			</Stack.Protected>
 			<Stack.Protected guard={!isLoggedIn}>
 				<Stack.Screen name="login" options={{ headerShown: false }} />

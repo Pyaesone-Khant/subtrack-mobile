@@ -1,6 +1,8 @@
 import { COLORS } from "@/constants";
+import React from "react";
 import {
 	ActivityIndicator,
+	ColorValue,
 	TextStyle,
 	TouchableOpacity,
 	TouchableOpacityProps,
@@ -12,8 +14,8 @@ interface CustomButtonProps {
 	onPress: () => void;
 	labelStyle?: TextStyle;
 	buttonStyle?: TouchableOpacityProps["style"];
-	leftIcon?: React.ReactNode;
-	rightIcon?: React.ReactNode;
+	leftIcon?: React.ReactElement<{ color?: ColorValue }>;
+	rightIcon?: React.ReactElement<{ color?: ColorValue }>;
 	loading?: boolean;
 	disabled?: boolean;
 }
@@ -44,12 +46,17 @@ export function CustomButton({
 				alignItems: "center",
 				justifyContent: "center",
 				borderRadius: 8,
+				opacity: disabled ? 0.4 : 1,
 				...buttonStyle,
 			}}
 			disabled={disabled || loading}
 		>
 			{loading && <ActivityIndicator color={COLORS.text.white} />}
-			{leftIcon && !loading && leftIcon}
+			{leftIcon &&
+				!loading &&
+				React.cloneElement(leftIcon, {
+					color: labelStyle?.color || COLORS.text.white,
+				})}
 			<CustomText
 				style={{
 					...labelStyle,
@@ -60,7 +67,10 @@ export function CustomButton({
 			>
 				{children}
 			</CustomText>
-			{rightIcon && rightIcon}
+			{rightIcon &&
+				React.cloneElement(rightIcon, {
+					color: labelStyle?.color || COLORS.text.white,
+				})}
 		</TouchableOpacity>
 	);
 }

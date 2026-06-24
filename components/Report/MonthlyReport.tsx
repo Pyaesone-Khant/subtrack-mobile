@@ -5,7 +5,7 @@ import { useMemo } from "react";
 import { Dimensions, View } from "react-native";
 import { PieChart } from "react-native-chart-kit";
 
-const STATS_CARD_LAST_INDEX = 3; // total length 4
+const STATS_CARD_LAST_INDEX = 1; // total length 2
 
 export function MonthlyReport({ report }: { report: MonthlyReport }) {
 	const screenWidth = Dimensions.get("window").width;
@@ -27,10 +27,6 @@ export function MonthlyReport({ report }: { report: MonthlyReport }) {
 	const StatsData = {
 		"Total Revenue": report?.total_revenue || 0,
 		Expenses: report?.total_expenses || 0,
-		"Avg Fee": Math.floor(
-			report?.total_revenue / report?.total_subscriptions,
-		),
-		Discounts: report?.total_discounts,
 	};
 
 	return (

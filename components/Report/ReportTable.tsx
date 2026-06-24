@@ -2,29 +2,24 @@ import { CustomText, IconButton } from "@/components/common";
 import { COLORS } from "@/constants";
 import { AntDesign } from "@expo/vector-icons";
 import dayjs from "dayjs";
+import { router } from "expo-router";
 import { ScrollView, StyleSheet, View } from "react-native";
 
 const TableColumnTitle = {
 	month: "Month",
 	total_revenue: "Revenue",
+	net_revenue: "Net Revenue",
 	total_expenses: "Expenses",
 	total_discounts: "Discounts",
-	net_revenue: "Net Revenue",
 	split_status: "Split Status",
 	actions: "Actions",
 };
 
 type ReportTableProps = {
 	data: MonthlyReport[];
-	onSplitRevenue?: (report: MonthlyReport) => void;
-	onViewSplitDetail?: (report: MonthlyReport) => void;
 };
 
-export function ReportTable({
-	data,
-	onSplitRevenue,
-	onViewSplitDetail,
-}: ReportTableProps) {
+export function ReportTable({ data }: ReportTableProps) {
 	return (
 		<View>
 			<CustomText style={styles.title}>Monthly Breakdown</CustomText>
@@ -55,12 +50,7 @@ export function ReportTable({
 
 					{/* Data Rows */}
 					{data?.map((it) => (
-						<Row
-							key={it.id}
-							item={it}
-							onSplitRevenue={onSplitRevenue}
-							onViewSplitDetail={onViewSplitDetail}
-						/>
+						<Row key={it.id} item={it} />
 					))}
 				</View>
 			</ScrollView>
@@ -70,11 +60,9 @@ export function ReportTable({
 
 type RowProps = {
 	item: MonthlyReport;
-	onSplitRevenue?: (report: MonthlyReport) => void;
-	onViewSplitDetail?: (report: MonthlyReport) => void;
 };
 
-const Row = ({ item, onSplitRevenue, onViewSplitDetail }: RowProps) => {
+const Row = ({ item }: RowProps) => {
 	return (
 		<View style={styles.row}>
 			{(
@@ -95,23 +83,30 @@ const Row = ({ item, onSplitRevenue, onViewSplitDetail }: RowProps) => {
 								},
 							]}
 						>
-							{item.split_status === "pending" ? (
-								<IconButton
-									onPress={() => onSplitRevenue?.(item)}
-								>
-									<AntDesign
-										name="scissor"
-										color={COLORS.warning.default}
-										size={14}
-									/>
-								</IconButton>
-							) : (
-								<IconButton
-									onPress={() => onViewSplitDetail?.(item)}
-								>
-									<AntDesign name="eye" size={14} />
-								</IconButton>
-							)}
+							<IconButton
+								onPress={() =>
+									router.push({
+										pathname: `/reports/detail`,
+										params: {
+											report: JSON.stringify(item),
+										},
+									})
+								}
+								// disabled={item.split_status === "pending"}
+							>
+								<AntDesign
+									name={
+										item.split_status === "split"
+											? "eye"
+											: "scissor"
+									}
+									color={
+										item.split_status === "split"
+											? COLORS.text.secondary
+											: COLORS.warning.default
+									}
+								/>
+							</IconButton>
 						</View>
 					);
 				}
@@ -125,10 +120,7 @@ const Row = ({ item, onSplitRevenue, onViewSplitDetail }: RowProps) => {
 								color:
 									key !== "split_status"
 										? COLORS.text.primary
-										: renderValue(
-													key,
-													(item as any)[key],
-											  ) === "split"
+										: item.split_status === "split"
 											? COLORS.success.default
 											: COLORS.warning.default,
 								textAlign: "center",
@@ -153,7 +145,7 @@ const renderValue = (key: string, value: any) => {
 		case "net_revenue":
 			return `${Number(value).toLocaleString()} Ks`;
 		case "split_status":
-			return value;
+			return value === "split" ? "Done" : "Pending";
 		case "total_subscriptions":
 			return `${value}`;
 		default:
