@@ -1,26 +1,38 @@
 import { COLORS } from "@/constants";
 import { AntDesign } from "@expo/vector-icons";
-import { useState } from "react";
+import React, { useState } from "react";
 import { Modal, useWindowDimensions, View } from "react-native";
 import { WebView } from "react-native-webview";
-import { CustomText, IconButton } from "../common";
+import { CustomText } from "../common/CustomText";
+import { IconButton } from "../common/IconButton";
 
-export function InvoiceDetailModal(props: Expense) {
+export function InvoiceDetailModal({
+	invoice_url,
+	triggerBtn,
+}: {
+	invoice_url: string;
+	triggerBtn?: React.ReactElement<any>;
+}) {
 	const [opened, setOpened] = useState<boolean>(false);
 	const { height } = useWindowDimensions();
-
-	const { invoice_url } = props;
 
 	const onClose = () => setOpened(false);
 
 	return (
 		<>
-			<IconButton
-				onPress={() => setOpened(true)}
-				backgroundColor={"transparent"}
-			>
-				<AntDesign name="eye" size={18} />
-			</IconButton>
+			{triggerBtn ? (
+				React.cloneElement(triggerBtn, {
+					onPress: () => setOpened(true),
+				})
+			) : (
+				<IconButton
+					onPress={() => setOpened(true)}
+					backgroundColor={"transparent"}
+				>
+					<AntDesign name="eye" size={18} />
+				</IconButton>
+			)}
+
 			<Modal visible={opened} transparent animationType="fade">
 				<View
 					style={{
@@ -65,6 +77,8 @@ export function InvoiceDetailModal(props: Expense) {
 							style={{
 								flex: 1,
 								borderRadius: 4,
+								backgroundColor: COLORS.bg.primary,
+								padding: 4,
 							}}
 							setDisplayZoomControls
 							setBuiltInZoomControls

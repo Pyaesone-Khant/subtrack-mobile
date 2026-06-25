@@ -9,7 +9,7 @@ import { DeleteExpenseModal } from "./DeleteExpenseModal";
 import { InvoiceDetailModal } from "./InvoiceDetailModal";
 
 export function ExpenseCard({ expense }: { expense: Expense }) {
-	const { id, amount, date, description, invoice_url } = expense;
+	const { amount, date, description, invoice_url } = expense;
 
 	return (
 		<View
@@ -58,10 +58,13 @@ export function ExpenseCard({ expense }: { expense: Expense }) {
 					gap: 12,
 				}}
 			>
-				{invoice_url && <InvoiceDetailModal {...expense} />}
+				{invoice_url && (
+					<InvoiceDetailModal invoice_url={invoice_url} />
+				)}
 
 				<View
 					style={{
+						marginLeft: "auto",
 						flexDirection: "row",
 						justifyContent: "flex-end",
 						gap: 12,
@@ -72,7 +75,7 @@ export function ExpenseCard({ expense }: { expense: Expense }) {
 							router.push({
 								pathname: `/expenses/expense-form`,
 								params: {
-									plan: JSON.stringify(expense),
+									expense: JSON.stringify(expense),
 								},
 							});
 						}}

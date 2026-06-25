@@ -10,3 +10,4 @@ export * from "./ScreenTitle";
 export * from "./ScreenWrapper";
 export * from "./SplashScreenController";
 export * from "./TabBar";
+export * from "./FileUpload"

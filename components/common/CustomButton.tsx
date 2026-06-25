@@ -46,7 +46,7 @@ export function CustomButton({
 				flexDirection: "row",
 				borderWidth: 1,
 				borderColor: danger ? COLORS.danger.bg : COLORS.accent.default,
-				gap: 8,
+				gap: 12,
 				alignItems: "center",
 				justifyContent: "center",
 				borderRadius: 8,
