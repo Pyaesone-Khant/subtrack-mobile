@@ -4,6 +4,7 @@ export * from "./CustomText";
 export * from "./Divider";
 export * from "./IconButton";
 export * from "./RHFInput";
+export * from "./RNUIDatePicker";
 export * from "./ScreenLoader";
 export * from "./ScreenTitle";
 export * from "./ScreenWrapper";
