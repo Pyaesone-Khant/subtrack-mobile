@@ -3,9 +3,10 @@ import { numberFormatter } from "@/utils/numberFormatter";
 import { AntDesign } from "@expo/vector-icons";
 import dayjs from "dayjs";
 import { router } from "expo-router";
-import { Alert, View } from "react-native";
+import { View } from "react-native";
 import { CustomText, IconButton } from "../common";
 import { DeleteExpenseModal } from "./DeleteExpenseModal";
+import { InvoiceDetailModal } from "./InvoiceDetailModal";
 
 export function ExpenseCard({ expense }: { expense: Expense }) {
 	const { id, amount, date, description, invoice_url } = expense;
@@ -57,16 +58,7 @@ export function ExpenseCard({ expense }: { expense: Expense }) {
 					gap: 12,
 				}}
 			>
-				{invoice_url && (
-					<IconButton
-						onPress={() => {
-							Alert.alert(id);
-						}}
-						backgroundColor={"transparent"}
-					>
-						<AntDesign name="eye" size={18} />
-					</IconButton>
-				)}
+				{invoice_url && <InvoiceDetailModal {...expense} />}
 
 				<View
 					style={{

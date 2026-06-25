@@ -11,10 +11,9 @@ export function useGetExpenses(month: Dayjs) {
             const { data, error } = await supabase
                 .from("expenses")
                 .select("*")
-                .gte("date", dayjs(month).startOf("month"))
-                .lte("date", dayjs(month).endOf("month"))
+                .gte("date", dayjs(month).startOf("M").format("YYYY-MM-DD"))
+                .lte("date", dayjs(month).endOf("M").format("YYYY-MM-DD"))
                 .order("date", { ascending: false });
-
             if (error) {
                 throw error;
             }

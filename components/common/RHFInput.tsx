@@ -48,7 +48,7 @@ export function RHFInput<T extends FieldValues>({
 								*
 							</CustomText>
 						)}{" "}
-						{label}:
+						{label}
 					</CustomText>
 					<TextInput
 						{...inputProps}
