@@ -85,3 +85,20 @@ interface PlanStats {
     plan_months: number;
     subscription_count: number;
 }
+
+interface Subscription {
+    id: string;
+    username: string;
+    start_date: string;
+    end_date: string;
+    duration_months: number;
+    payment_method: PaymentMethodKey;
+    key_domain?: string | null;
+    inbound_id?: number | null;
+    ss_key?: string | null;
+    client_email?: string | null;
+    fee: number;
+    discount: number;
+    created_at: string;
+    updated_at: string;
+}

@@ -36,23 +36,27 @@ export function CustomButton({
 		<TouchableOpacity
 			activeOpacity={0.8}
 			onPress={onPress}
-			style={{
-				padding: 12,
-				paddingHorizontal: 24,
-				backgroundColor: danger
-					? COLORS.danger.bg
-					: COLORS.accent.default,
-				display: "flex",
-				flexDirection: "row",
-				borderWidth: 1,
-				borderColor: danger ? COLORS.danger.bg : COLORS.accent.default,
-				gap: 12,
-				alignItems: "center",
-				justifyContent: "center",
-				borderRadius: 8,
-				opacity: disabled ? 0.4 : 1,
-				...buttonStyle,
-			}}
+			style={[
+				{
+					padding: 12,
+					paddingHorizontal: 24,
+					backgroundColor: danger
+						? COLORS.danger.bg
+						: COLORS.accent.default,
+					display: "flex",
+					flexDirection: "row",
+					borderWidth: 1,
+					borderColor: danger
+						? COLORS.danger.bg
+						: COLORS.accent.default,
+					gap: 12,
+					alignItems: "center",
+					justifyContent: "center",
+					borderRadius: 8,
+					opacity: disabled ? 0.4 : 1,
+				},
+				buttonStyle,
+			]}
 			disabled={disabled || loading}
 		>
 			{loading && <ActivityIndicator color={COLORS.text.white} />}

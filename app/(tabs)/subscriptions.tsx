@@ -1,9 +1,5 @@
-import { Text, View } from "react-native";
+import { Subscriptions } from "@/components/Subscription";
 
-export default function subscriptions() {
-	return (
-		<View>
-			<Text>subscriptions</Text>
-		</View>
-	);
+export default function SubscriptionsPage() {
+	return <Subscriptions />;
 }
