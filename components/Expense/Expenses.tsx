@@ -22,64 +22,68 @@ export function Expenses() {
 
 	return (
 		<ScreenWrapper>
-			<ScreenTitle
-				title="Expenses"
-				extra={
-					<IconButton
-						onPress={() => router.push(`/expenses/expense-form`)}
-						backgroundColor={COLORS.accent.default}
-					>
-						<AntDesign name="plus" size={18} />
-					</IconButton>
-				}
-			/>
-
 			<View
 				style={{
-					gap: 20,
-					flex: 1,
+					backgroundColor: COLORS.bg.primary,
+					paddingBottom: 16,
+					marginBottom: 16,
+					borderBottomWidth: 1,
+					borderColor: COLORS.accent.glow,
 				}}
 			>
+				<ScreenTitle
+					title="Expenses"
+					extra={
+						<IconButton
+							onPress={() =>
+								router.push(`/expenses/expense-form`)
+							}
+							backgroundColor={COLORS.accent.default}
+						>
+							<AntDesign name="plus" size={18} />
+						</IconButton>
+					}
+				/>
 				<MonthPicker
 					value={selectedMonth}
 					onChange={(date) => setSelectedMonth(date)}
 				/>
+			</View>
 
-				{isLoading ? (
-					<ScreenLoader />
-				) : (
-					<View
-						style={{
-							gap: 8,
-							flex: 1,
-						}}
-					>
-						{expenses?.length > 0 ? (
-							expenses?.map((it) => (
-								<ExpenseCard key={it.id} expense={it} />
-							))
-						) : (
-							<View
+			{isLoading ? (
+				<ScreenLoader />
+			) : (
+				<View
+					style={{
+						gap: 8,
+						flex: 1,
+					}}
+				>
+					{expenses?.length > 0 ? (
+						expenses?.map((it) => (
+							<ExpenseCard key={it.id} expense={it} />
+						))
+					) : (
+						<View
+							style={{
+								flex: 1,
+								justifyContent: "center",
+								paddingHorizontal: 20,
+							}}
+						>
+							<CustomText
 								style={{
-									flex: 1,
-									justifyContent: "center",
-									paddingHorizontal: 20,
+									color: COLORS.text.secondary,
+									textAlign: "center",
 								}}
 							>
-								<CustomText
-									style={{
-										color: COLORS.text.secondary,
-										textAlign: "center",
-									}}
-								>
-									No expense data found for{" "}
-									{dayjs(selectedMonth).format("MMMM")}!
-								</CustomText>
-							</View>
-						)}
-					</View>
-				)}
-			</View>
+								No expense data found for{" "}
+								{dayjs(selectedMonth).format("MMMM")}!
+							</CustomText>
+						</View>
+					)}
+				</View>
+			)}
 		</ScreenWrapper>
 	);
 }

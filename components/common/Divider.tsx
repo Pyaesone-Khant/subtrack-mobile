@@ -7,11 +7,13 @@ export function Divider(props: DividerProps) {
 	return (
 		<View
 			{...props}
-			style={{
-				borderTopWidth: 1,
-				borderTopColor: COLORS.accent.glow,
-				...props?.style,
-			}}
+			style={[
+				{
+					borderTopWidth: 1,
+					borderTopColor: COLORS.accent.glow,
+				},
+				props.style,
+			]}
 		/>
 	);
 }

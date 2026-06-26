@@ -4,6 +4,7 @@ import {
 	ScreenTitle,
 	ScreenWrapper,
 } from "@/components/common";
+import { COLORS } from "@/constants";
 import { useGetMonthlyReports } from "@/hooks/query-hooks/useReport";
 import dayjs from "dayjs";
 import { useMemo, useState } from "react";
@@ -32,18 +33,34 @@ export function Report() {
 
 	return (
 		<ScreenWrapper>
-			<ScreenTitle title="Report" />
+			<View
+				style={{
+					backgroundColor: COLORS.bg.primary,
+					paddingBottom: 16,
+					marginBottom: 16,
+					borderBottomWidth: 1,
+					borderColor: COLORS.accent.glow,
+				}}
+			>
+				<ScreenTitle
+					title="Report"
+					ViewProps={{
+						style: {
+							paddingBottom: 12,
+						},
+					}}
+				/>
+				<MonthPicker
+					value={selectedMonth}
+					onChange={(date) => setSelectedMonth(date)}
+				/>
+			</View>
 
 			<View
 				style={{
 					gap: 20,
 				}}
 			>
-				<MonthPicker
-					value={selectedMonth}
-					onChange={(date) => setSelectedMonth(date)}
-				/>
-				<Divider />
 				<MonthlyReport report={selectedMonthReport!} />
 				<Divider />
 				<ReportTable data={tableData} />
