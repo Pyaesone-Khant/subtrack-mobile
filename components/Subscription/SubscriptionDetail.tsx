@@ -53,7 +53,7 @@ export function SubscriptionDetail() {
 							router.push({
 								pathname: `/subscriptions/form`,
 								params: {
-									subscriptions: JSON.stringify(subscription),
+									subscription: JSON.stringify(subscription),
 								},
 							})
 						}

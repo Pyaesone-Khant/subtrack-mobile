@@ -37,7 +37,12 @@ export function RHFInput<T extends FieldValues>({
 				field: { value, onBlur, onChange },
 				fieldState: { error },
 			}) => (
-				<View className="gap-2">
+				<View
+					className="gap-2"
+					style={{
+						flex: 1,
+					}}
+				>
 					<CustomText>
 						{rules?.required && (
 							<CustomText

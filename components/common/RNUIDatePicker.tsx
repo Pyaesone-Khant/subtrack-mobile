@@ -11,9 +11,18 @@ import { CustomText } from "./CustomText";
 interface DatePickerProps {
 	date: dayjs.Dayjs;
 	onChange: (date: Dayjs) => void;
+	disabled?: boolean;
+	minDate?: Dayjs;
+	maxDate?: Dayjs;
 }
 
-export function RNUIDatePicker({ date = dayjs(), onChange }: DatePickerProps) {
+export function RNUIDatePicker({
+	date,
+	onChange,
+	disabled,
+	minDate,
+	maxDate,
+}: DatePickerProps) {
 	const [showDatePicker, setShowDatePicker] = useState<boolean>(false);
 	const [tempDate, setTempDate] = useState(date);
 	const dateRef = useRef(date); // to track the prev date
@@ -45,7 +54,9 @@ export function RNUIDatePicker({ date = dayjs(), onChange }: DatePickerProps) {
 					paddingBlock: 12,
 					paddingHorizontal: 12,
 					borderRadius: 8,
+					opacity: disabled ? 0.6 : 1,
 				}}
+				disabled={disabled}
 			>
 				<View
 					style={{
@@ -57,7 +68,6 @@ export function RNUIDatePicker({ date = dayjs(), onChange }: DatePickerProps) {
 					<CustomText
 						style={{
 							color: COLORS.text.primary,
-							paddingBlock: 2,
 						}}
 					>
 						{dayjs(tempDate).format("DD-MM-YYYY")}
@@ -65,7 +75,7 @@ export function RNUIDatePicker({ date = dayjs(), onChange }: DatePickerProps) {
 
 					<Foundation
 						name="calendar"
-						size={24}
+						size={20}
 						color={COLORS.text.secondary}
 					/>
 				</View>
@@ -81,10 +91,13 @@ export function RNUIDatePicker({ date = dayjs(), onChange }: DatePickerProps) {
 					date={tempDate}
 					onChange={({ date }) => setTempDate(dayjs(date))}
 					weekdaysHeight={36}
-					minDate={dayjs(
-						process.env.EXPO_PUBLIC_PLATFORM_START_DATE,
-					).startOf("day")}
-					maxDate={dayjs().endOf("day")}
+					minDate={
+						minDate ||
+						dayjs(
+							process.env.EXPO_PUBLIC_PLATFORM_START_DATE,
+						).startOf("day")
+					}
+					maxDate={maxDate || dayjs().endOf("day")}
 					style={{
 						marginTop: 20,
 					}}

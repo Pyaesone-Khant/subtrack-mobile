@@ -8,6 +8,7 @@ export function ScreenWrapper({
 	children,
 	ScrollViewProps,
 	SafeAreaViewProps,
+	bottomStickyItem,
 }: {
 	children: React.ReactNode;
 	ScrollViewProps?: Omit<
@@ -15,6 +16,7 @@ export function ScreenWrapper({
 		"children" | "showsVerticalScrollIndicator" | "stickyHeaderIndices"
 	>;
 	SafeAreaViewProps?: Omit<SafeAreaViewProps, "children">;
+	bottomStickyItem?: React.ReactNode;
 }) {
 	return (
 		<SafeAreaView
@@ -37,6 +39,7 @@ export function ScreenWrapper({
 			>
 				{children}
 			</ScrollView>
+			{bottomStickyItem ? bottomStickyItem : null}
 		</SafeAreaView>
 	);
 }
