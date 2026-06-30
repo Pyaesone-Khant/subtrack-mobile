@@ -102,3 +102,30 @@ interface Subscription {
     created_at: string;
     updated_at: string;
 }
+
+interface Server {
+    id: string;
+    label: string;
+    hostname: string;
+    port: number;
+}
+
+interface XuiServer {
+    hostname: string;
+    port: number;
+}
+
+interface XuiClientPayload {
+    email: string;
+    expiryTime: number;
+    subId?: string;
+}
+
+interface XuiInbound {
+    id: number;
+    port: number;
+    protocol: string;
+    remark: string;
+    settings: string; // JSON string
+    clientStats: [];
+}

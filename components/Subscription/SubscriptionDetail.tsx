@@ -2,31 +2,41 @@ import { COLORS } from "@/constants";
 import { numberFormatter } from "@/utils/numberFormatter";
 import { AntDesign } from "@expo/vector-icons";
 import dayjs from "dayjs";
-import * as Clipboard from "expo-clipboard";
 import { router, useLocalSearchParams } from "expo-router";
-import { useState } from "react";
-import { TouchableOpacity, View } from "react-native";
+import React, { useState } from "react";
+import { View } from "react-native";
 import {
-	CustomModal,
 	CustomText,
 	IconButton,
 	PaymentLogo,
 	ScreenTitle,
 	ScreenWrapper,
 } from "../common";
-import { StatsData } from "../RevenueSplit/StatsData";
+import { DeleteSubscriptionModal } from "./DeleteSubscriptionModal";
+import { SSKeyModal } from "./SSKeyModal";
 
-const DETAIL_KEYS: (keyof Partial<Subscription> | "status")[] = [
+const SUBSCRIPTION_STATUS: (keyof Partial<Subscription> | "status" | "plan")[] =
+	["status", "plan", "start_date", "end_date"];
+
+const KEY_INFO: (keyof Partial<Subscription>)[] = [
 	"username",
-	"start_date",
-	"end_date",
-	"duration_months",
+	"ss_key",
+	"key_domain",
+];
+
+let BILLING: (keyof Partial<Subscription> | "final_amount")[] = [
 	"fee",
 	"payment_method",
-	"status",
 	"discount",
-	"ss_key",
+	"final_amount",
 ];
+
+const formatLabel = (key: string) => {
+	const words = key
+		.split("_")
+		.map((w) => w.charAt(0).toUpperCase() + w.slice(1));
+	return words.join(" ");
+};
 
 export function SubscriptionDetail() {
 	const data = useLocalSearchParams();
@@ -35,6 +45,11 @@ export function SubscriptionDetail() {
 		data?.subscription as string,
 	) as Subscription;
 
+	const renderBilling =
+		subscription["discount"] > 0
+			? BILLING
+			: BILLING.filter((it) => it === "fee" || it === "payment_method");
+
 	return (
 		<ScreenWrapper
 			SafeAreaViewProps={{
@@ -42,6 +57,7 @@ export function SubscriptionDetail() {
 					paddingBottom: 0,
 				},
 			}}
+			bottomStickyItem={<DeleteSubscriptionModal {...subscription} />}
 		>
 			<ScreenTitle
 				title={"Subscription Detail"}
@@ -66,33 +82,143 @@ export function SubscriptionDetail() {
 						fontSize: 18,
 					},
 				}}
+				backTo="/(tabs)/subscriptions"
 			/>
 
-			<View>
-				{DETAIL_KEYS?.map((key, idx, arr) => (
-					<StatsData
-						key={key}
-						label={key}
-						value={renderValue(
-							key,
-							subscription as Subscription & {
-								status: string;
-							},
-						)}
-						idx={idx}
-						lastIdx={arr?.length - 1}
-					/>
-				))}
+			<View
+				style={{
+					gap: 24,
+				}}
+			>
+				<View
+					style={{
+						gap: 8,
+					}}
+				>
+					<CustomText>Subscription Status</CustomText>
+					<View
+						style={{
+							borderWidth: 1,
+							borderColor: COLORS.text.muted,
+							borderRadius: 12,
+							padding: 16,
+						}}
+					>
+						{SUBSCRIPTION_STATUS.map((key) => (
+							<KeyItem
+								key={key}
+								label={key}
+								value={renderValue(key, subscription)}
+							/>
+						))}
+					</View>
+				</View>
+
+				<View
+					style={{
+						gap: 8,
+					}}
+				>
+					<CustomText>Key Information</CustomText>
+					<View
+						style={{
+							gap: 8,
+						}}
+					>
+						{KEY_INFO.map((key) => (
+							<View
+								key={key}
+								style={{
+									borderWidth: 1,
+									borderColor: COLORS.text.muted,
+									borderRadius: 12,
+									paddingHorizontal: 16,
+									paddingBlock: 8,
+								}}
+							>
+								<KeyItem
+									key={key}
+									label={key}
+									value={renderValue(key, subscription)}
+								/>
+							</View>
+						))}
+					</View>
+				</View>
+
+				<View
+					style={{
+						gap: 8,
+					}}
+				>
+					<CustomText>Billing & Payment</CustomText>
+					<View
+						style={{
+							gap: 8,
+						}}
+					>
+						{renderBilling.map((key) => (
+							<View
+								key={key}
+								style={{
+									borderWidth: 1,
+									borderColor: COLORS.text.muted,
+									borderRadius: 12,
+									paddingHorizontal: 16,
+									paddingBlock: 8,
+								}}
+							>
+								<KeyItem
+									key={key}
+									label={key}
+									value={renderValue(key, subscription)}
+								/>
+							</View>
+						))}
+					</View>
+				</View>
 			</View>
 		</ScreenWrapper>
 	);
 }
 
+const KeyItem = ({
+	label,
+	value,
+}: {
+	label: string;
+	value: React.ReactNode;
+}) => {
+	return (
+		<View
+			style={{
+				flexDirection: "row",
+				alignItems: "center",
+				justifyContent: "space-between",
+			}}
+		>
+			<CustomText
+				style={{
+					color: COLORS.text.secondary,
+					paddingBlock: 8,
+				}}
+			>
+				{formatLabel(label)}:
+			</CustomText>
+			{React.isValidElement(value) ? (
+				value
+			) : (
+				<CustomText>{value}</CustomText>
+			)}
+		</View>
+	);
+};
+
 const renderValue = (
-	key: keyof Subscription | "status",
-	subscription: Subscription & { status: string },
+	key: keyof Subscription | "status" | "plan" | "final_amount",
+	subscription: Subscription,
 ) => {
-	const value = subscription?.[key as keyof Subscription | "status"];
+	const value = subscription?.[key as keyof Subscription];
 
 	switch (key) {
 		case "username":
@@ -100,24 +226,33 @@ const renderValue = (
 		case "start_date":
 		case "end_date":
 			return dayjs(value).format("D MMM, YYYY");
-		case "duration_months":
-			return value + " month" + (value === 1 ? "" : "s");
+		case "plan":
+			return (
+				subscription["duration_months"] +
+				" month" +
+				(value === 1 ? "" : "s")
+			);
 		case "payment_method":
 			return (
 				<View
 					style={{
-						padding: 12,
 						justifyContent: "center",
 						alignItems: "flex-end",
 						flex: 1,
 					}}
 				>
-					<PaymentLogo payment={value} size={48} />
+					<PaymentLogo payment={value} size={36} />
 				</View>
 			);
 		case "fee":
 		case "discount":
 			return numberFormatter(value as number) + " Ks";
+		case "final_amount":
+			return (
+				numberFormatter(
+					subscription["fee"] - subscription["discount"],
+				) + " Ks"
+			);
 		case "status":
 			const isActive = dayjs().isBefore(
 				dayjs(subscription?.["end_date"]),
@@ -129,114 +264,58 @@ const renderValue = (
 				: COLORS.danger.default;
 
 			return (
-				<View
+				<CustomText
 					style={{
-						padding: 12,
-						justifyContent: "center",
-						alignItems: "flex-end",
-						flex: 1,
+						fontSize: 14,
+						textTransform: "capitalize",
+						textAlign: "center",
+						color: color,
+						backgroundColor: bg,
+						paddingBlock: 6,
+						paddingHorizontal: 12,
+						borderRadius: 4,
 					}}
 				>
-					<CustomText
-						style={{
-							fontSize: 14,
-							textTransform: "capitalize",
-							textAlign: "center",
-							color: color,
-							backgroundColor: bg,
-							paddingBlock: 8,
-							paddingHorizontal: 12,
-							borderRadius: 4,
-						}}
-					>
-						{isActive ? "Active" : "Expired"}
-					</CustomText>
-				</View>
+					{isActive ? "Active" : "Expired"}
+				</CustomText>
 			);
 		case "ss_key":
 			return (
 				<View
 					style={{
-						padding: 12,
+						flexDirection: "row",
 						justifyContent: "center",
-						alignItems: "flex-end",
-						flex: 1,
+						alignItems: "center",
+						gap: 4,
 					}}
 				>
-					<SSKeyModal {...subscription} />
+					<CustomText>********</CustomText>
+					<SSKey {...subscription} />
 				</View>
+			);
+		case "key_domain":
+			return (
+				<CustomText>
+					{value ? value.toString().slice(0, 3) : "-"}
+				</CustomText>
 			);
 		default:
 			return String(value);
 	}
 };
 
-const SSKeyModal = (props: Subscription) => {
-	const { ss_key, username } = props;
-
+const SSKey = (props: Subscription) => {
 	const [opened, setOpened] = useState<boolean>(false);
 	const onClose = () => setOpened(false);
 
-	if (!ss_key) return <CustomText>-</CustomText>;
-
-	const copyToClipboard = async () => {
-		if (!ss_key) return;
-		await Clipboard.setStringAsync(ss_key?.toString());
-	};
+	if (!props.ss_key) return <CustomText>-</CustomText>;
 
 	return (
 		<>
-			<IconButton onPress={() => setOpened(true)}>
-				<AntDesign name="eye" />
+			<IconButton onPress={() => setOpened(true)} size={8}>
+				<AntDesign name="eye" size={14} />
 			</IconButton>
-			<CustomModal visible={opened} onClose={onClose} title="Outline Key">
-				<View
-					style={{
-						backgroundColor: COLORS.bg.primary,
-						padding: 12,
-						borderRadius: 8,
-						marginTop: 20,
-						gap: 16,
-					}}
-				>
-					<TouchableOpacity
-						activeOpacity={0.7}
-						onPress={copyToClipboard}
-					>
-						<CustomText
-							style={{
-								fontSize: 14,
-								color: COLORS.accent.default,
-								textDecorationLine: "underline",
-							}}
-							selectable={false}
-						>
-							{ss_key}
-						</CustomText>
-					</TouchableOpacity>
-				</View>
-
-				<View
-					style={{
-						marginTop: 16,
-					}}
-				>
-					<CustomText
-						style={{
-							color: COLORS.text.secondary,
-							fontSize: 14,
-						}}
-					>
-						Click the key to copy and share this key with{" "}
-						<CustomText>{username}</CustomText>. They can import
-						them into any Shadowsocks-compatible client{" "}
-						<CustomText>
-							(v2rayN, Shadowrocket, NekoBox, etc.)
-						</CustomText>
-						.
-					</CustomText>
-				</View>
-			</CustomModal>
+			<SSKeyModal {...props} opened={opened} onClose={onClose} />
 		</>
 	);
 };

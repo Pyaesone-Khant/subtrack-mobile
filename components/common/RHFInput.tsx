@@ -38,9 +38,8 @@ export function RHFInput<T extends FieldValues>({
 				fieldState: { error },
 			}) => (
 				<View
-					className="gap-2"
 					style={{
-						flex: 1,
+						gap: 8,
 					}}
 				>
 					<CustomText>

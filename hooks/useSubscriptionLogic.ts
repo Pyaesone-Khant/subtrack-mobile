@@ -1,12 +1,15 @@
-import { PaymentMethodKey } from '@/constants';
-import { numberFormatter } from "@/utils/numberFormatter";
 import dayjs from "dayjs";
+import { router } from "expo-router";
 import { useEffect, useMemo } from "react";
-import { Control, useForm, UseFormSetValue } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { useGetPricingPlans } from "./query-hooks/usePricingPlan";
+import { useGetServers, useXuiInbounds } from './query-hooks/useServer';
+import { useSaveSubscription } from './query-hooks/useSubscription';
+import { useShowToast } from "./useShowToast";
 
 type SubscriptionFormType = {
     final_amount: number;
+    server_id: string,
 } & Pick<
     Subscription,
     | "start_date"
@@ -20,37 +23,14 @@ type SubscriptionFormType = {
     | "key_domain"
 >;
 
-export type UseSubscriptionLogicReturnType = {
-    state: {
-        plans: {
-            label: string,
-            value: number | string
-        }[],
-        control: Control<SubscriptionFormType>,
-        currentEndDate: string,
-        finalAmount: number,
-        duration_months: number,
-        payment_method: PaymentMethodKey,
-        startDate: string
-    },
-    actions: {
-        handleSubmit: () => void,
-        setValue: UseFormSetValue<SubscriptionFormType>
-    }
-}
-
 export function useSubscriptionLogic({
     defaultValues,
 }: {
     defaultValues: Subscription,
-}): UseSubscriptionLogicReturnType {
-    const { data: pricingPlans = [] } = useGetPricingPlans();
+}) {
+    const { data: plans = [], isLoading: isPlansLoading } = useGetPricingPlans();
 
-    const plans = pricingPlans.map((it) => ({
-        label:
-            it.month_count + " month(s) - " + numberFormatter(it.price) + " Ks",
-        value: it.month_count,
-    }));
+    const { data: servers = [], isLoading: isServersLoading } = useGetServers();
 
     const { control, handleSubmit, setValue, watch } =
         useForm<SubscriptionFormType>({
@@ -62,7 +42,7 @@ export function useSubscriptionLogic({
                 end_date: defaultValues?.end_date
                     ? dayjs(defaultValues.end_date).format("YYYY-MM-DD")
                     : dayjs().add(1, "month").format("YYYY-MM-DD"),
-                duration_months: defaultValues?.duration_months ?? 1,
+                duration_months: defaultValues?.duration_months || 1,
                 payment_method: defaultValues?.payment_method || "cash",
                 discount: defaultValues?.discount ?? 0,
             },
@@ -74,6 +54,33 @@ export function useSubscriptionLogic({
     const fee = watch("fee");
     const discount = watch("discount");
     const payment_method = watch("payment_method")
+    const server_id = watch("server_id");
+    const inbound_id = watch("inbound_id");
+
+    const server = useMemo(() => {
+        return servers?.find(s => s.id === server_id) || null;
+    }, [servers, server_id]);
+
+    const {
+        data: inbounds = [],
+        isLoading: isInboundsLoading,
+    } = useXuiInbounds(server);
+
+    useEffect(() => {
+        if (inbounds.length > 0) {
+            const hasExisting = inbounds.find(ib => ib.id === defaultValues?.inbound_id);
+            setValue("inbound_id", hasExisting ? hasExisting.id : inbounds[0].id);
+        }
+    }, [inbounds, defaultValues, setValue]);
+
+    useEffect(() => {
+        if (!server_id && (defaultValues?.key_domain || servers?.length)) {
+            const defaultServer = servers?.find(it => it.hostname === defaultValues?.key_domain) || servers[0]
+            if (defaultServer) {
+                setValue("server_id", defaultServer.id);
+            }
+        }
+    }, [defaultValues, servers, server_id, setValue]);
 
     useEffect(() => {
         if (startDate && durationMonths) {
@@ -85,20 +92,44 @@ export function useSubscriptionLogic({
                 setValue("end_date", calculatedEndDate);
             }
 
-            const selectedPlan = pricingPlans?.find(
+            const selectedPlan = plans?.find(
                 (it) => it.month_count === durationMonths,
             );
 
             setValue("fee", selectedPlan?.price ?? 0);
         }
-    }, [startDate, durationMonths, currentEndDate, setValue, pricingPlans]);
+    }, [startDate, durationMonths, currentEndDate, setValue, plans]);
 
     const finalAmount = useMemo(() => {
         return fee - discount;
     }, [fee, discount])
 
+    const { mutate, isPending, isError, isSuccess, error } = useSaveSubscription();
+
+    useShowToast({
+        isError,
+        isSuccess,
+        errorMsg: error?.message,
+        successMsg: defaultValues?.id ? "Subscription updated successfully!" : "Subscription added successfully!"
+    })
+
     const onSubmit = (data: SubscriptionFormType) => {
-        console.log(data);
+        const payload = {
+            id: defaultValues?.id,
+            ...data,
+            server,
+        }
+
+        mutate(payload, {
+            onSuccess: (data) => {
+                router.replace({
+                    pathname: `/subscriptions/detail`,
+                    params: {
+                        subscription: JSON.stringify(data)
+                    }
+                })
+            }
+        })
     };
 
     return {
@@ -109,7 +140,13 @@ export function useSubscriptionLogic({
             finalAmount,
             payment_method,
             duration_months: durationMonths,
-            startDate
+            startDate,
+            servers,
+            server_id,
+            inbounds,
+            inbound_id,
+            isSaving: isPending,
+            disabledBtn: isPlansLoading || isServersLoading || isInboundsLoading
         },
         actions: {
             handleSubmit: handleSubmit(onSubmit),

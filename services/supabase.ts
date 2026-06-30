@@ -3,6 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 import * as aesjs from 'aes-js';
 import * as SecureStore from 'expo-secure-store';
 import 'react-native-get-random-values';
+import { Platform } from 'react-native';
 
 // As Expo's SecureStore does not support values larger than 2048
 // bytes, an AES-256 key is generated and stored in SecureStore, while
@@ -55,7 +56,9 @@ const supabasePublishableKey = process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY!
 
 export const supabase = createClient(supabaseUrl, supabasePublishableKey, {
     auth: {
-        storage: new LargeSecureStore(),
+        storage: Platform.OS === 'web' 
+            ? (typeof window !== 'undefined' ? window.localStorage : undefined) 
+            : new LargeSecureStore(),
         autoRefreshToken: true,
         persistSession: true,
         detectSessionInUrl: false,

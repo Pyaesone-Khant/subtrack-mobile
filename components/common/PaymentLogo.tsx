@@ -39,7 +39,7 @@ export function PaymentLogo({
 				<Image
 					source={getPaymentLogoPath(payment)}
 					style={{
-						height: size,
+						height: payment === "cbpay" ? size - 8 : size,
 						width: size - 8,
 						borderRadius: 8,
 						aspectRatio: 1 / 1,

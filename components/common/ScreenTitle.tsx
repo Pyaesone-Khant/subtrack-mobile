@@ -1,6 +1,6 @@
 import { COLORS } from "@/constants";
 import { Octicons } from "@expo/vector-icons";
-import { router } from "expo-router";
+import { RoutePath, router } from "expo-router";
 import { TextProps, View, ViewProps } from "react-native";
 import { CustomText } from "./CustomText";
 import { IconButton } from "./IconButton";
@@ -11,6 +11,7 @@ type ScreenTitleProps = {
 	ViewProps?: Omit<ViewProps, "children">;
 	TextProps?: Omit<TextProps, "children">;
 	extra?: React.ReactElement<any>;
+	backTo?: RoutePath;
 };
 
 export function ScreenTitle({
@@ -19,6 +20,7 @@ export function ScreenTitle({
 	ViewProps,
 	TextProps,
 	extra,
+	backTo,
 }: ScreenTitleProps) {
 	return (
 		<View
@@ -43,7 +45,12 @@ export function ScreenTitle({
 				}}
 			>
 				{hasBackButton && (
-					<IconButton onPress={router.back} size={10}>
+					<IconButton
+						onPress={
+							backTo ? () => router.replace(backTo) : router.back
+						}
+						size={10}
+					>
 						<Octicons name="chevron-left" size={24} />
 					</IconButton>
 				)}

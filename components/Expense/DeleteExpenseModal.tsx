@@ -96,9 +96,7 @@ export function DeleteExpenseModal({ expense }: { expense: Expense }) {
 							buttonStyle={{
 								backgroundColor: "transparent",
 								paddingBlock: 8,
-							}}
-							labelStyle={{
-								color: COLORS.accent.default,
+								borderColor: "transparent",
 							}}
 							onPress={() => setOpened(false)}
 							disabled={isPending}

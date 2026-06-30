@@ -15,12 +15,17 @@ import { supabase } from "@/services/supabase";
 import { numberFormatter } from "@/utils/numberFormatter";
 import { useQuery } from "@tanstack/react-query";
 import React from "react";
-import { Text, View } from "react-native";
+import { RefreshControl, Text, View } from "react-native";
 import { SignOutButton } from "../Auth/LogoutButton";
 import { YearlyReport } from "../Report/YearlyReport";
 
 export function Dashboard() {
-	const { data, isLoading } = useQuery({
+	const {
+		data,
+		isLoading,
+		refetch: refetchDBStats,
+		isRefetching: isDBStatsRefetching,
+	} = useQuery({
 		queryKey: ["get-dashboard-data"],
 		queryFn: async () => {
 			const { data, error } = await supabase.rpc("get_dashboard_stats");
@@ -30,11 +35,28 @@ export function Dashboard() {
 		staleTime: 6 * 60 * 60 * 1000,
 	});
 
-	const { data: reports = [], isLoading: isReportsLoading } =
-		useGetMonthlyReports();
+	const {
+		data: reports = [],
+		isLoading: isReportsLoading,
+		refetch: refetchReports,
+		isRefetching: isReportRefetching,
+	} = useGetMonthlyReports();
 
 	return (
-		<ScreenWrapper>
+		<ScreenWrapper
+			ScrollViewProps={{
+				refreshControl: (
+					<RefreshControl
+						refreshing={isDBStatsRefetching || isReportRefetching}
+						onRefresh={() => {
+							refetchDBStats();
+							refetchReports();
+						}}
+						tintColor={COLORS.accent.default}
+					/>
+				),
+			}}
+		>
 			<ScreenTitle title="Dashboard" />
 			{isLoading || isReportsLoading ? (
 				<ScreenLoader />

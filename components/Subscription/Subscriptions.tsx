@@ -4,7 +4,7 @@ import { AntDesign } from "@expo/vector-icons";
 import dayjs, { Dayjs } from "dayjs";
 import { router } from "expo-router";
 import { useMemo, useState } from "react";
-import { View } from "react-native";
+import { RefreshControl, View } from "react-native";
 import {
 	CustomText,
 	Divider,
@@ -22,7 +22,8 @@ export function Subscriptions() {
 	const [selectedMonth, setSelectedMonth] = useState<Dayjs>(dayjs());
 	const [filter, setFilter] = useState<FilterType>("all");
 
-	const { data, isLoading } = useGetSubscriptions(selectedMonth);
+	const { data, isLoading, refetch, isRefetching } =
+		useGetSubscriptions(selectedMonth);
 
 	const subscriptions = useMemo(() => {
 		if (!data) return [];
@@ -45,6 +46,13 @@ export function Subscriptions() {
 		<ScreenWrapper
 			ScrollViewProps={{
 				stickyHeaderHiddenOnScroll: true,
+				refreshControl: (
+					<RefreshControl
+						refreshing={isRefetching}
+						onRefresh={refetch}
+						tintColor={COLORS.accent.default}
+					/>
+				),
 			}}
 		>
 			<View

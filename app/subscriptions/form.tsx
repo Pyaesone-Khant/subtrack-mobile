@@ -32,7 +32,11 @@ export default function FormPage() {
 						paddingTop: 12,
 					}}
 				>
-					<CustomButton onPress={actions.handleSubmit}>
+					<CustomButton
+						onPress={actions.handleSubmit}
+						loading={state.isSaving}
+						disabled={state.disabledBtn}
+					>
 						Confirm
 					</CustomButton>
 				</View>

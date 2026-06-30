@@ -114,10 +114,7 @@ const Row = ({ item, no }: { item: Subscription; no: number }) => {
 								},
 							]}
 						>
-							{renderValue(
-								key as keyof Subscription,
-								(item as any)[key],
-							)}
+							{renderValue(key as keyof Subscription, item)}
 						</CustomText>
 					</View>
 				);
@@ -126,14 +123,16 @@ const Row = ({ item, no }: { item: Subscription; no: number }) => {
 	);
 };
 
-const renderValue = (key: keyof Subscription, value: any) => {
+const renderValue = (key: keyof Subscription, subscription: Subscription) => {
+	const value = subscription[key];
+
 	switch (key) {
 		case "username":
 			return value;
 		case "duration_months":
 			return value + " month" + (value === 1 ? "" : "s");
 		case "fee":
-			return `${Number(value).toLocaleString()} Ks`;
+			return `${Number(value - (subscription["discount"] || 0)).toLocaleString()} Ks`;
 		case "payment_method":
 			return getPaymentLabel(value);
 		case "start_date":

@@ -1,3 +1,4 @@
+import { CustomToast } from "@/components/common";
 import { SplashScreenController } from "@/components/common/SplashScreenController";
 import { COLORS } from "@/constants";
 import { queryClient } from "@/constants/query-client";
@@ -8,7 +9,26 @@ import { useFonts } from "expo-font";
 import { DefaultTheme, Stack, ThemeProvider } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import "react-native-reanimated";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import Toast, {
+	ToastConfigParams,
+	ToastProps,
+} from "react-native-toast-message";
 import "../global.css";
+
+const toastConfig = {
+	success: (props: ToastConfigParams<ToastProps>) => (
+		<CustomToast {...props} type="success" />
+	),
+
+	error: (props: ToastConfigParams<ToastProps>) => (
+		<CustomToast {...props} type="error" />
+	),
+
+	warning: (props: ToastConfigParams<ToastProps>) => (
+		<CustomToast {...props} type="warning" />
+	),
+};
 
 // Separate RootNavigator so we can access the AuthContext
 function RootNavigator() {
@@ -77,6 +97,8 @@ export default function RootLayout() {
 		"BitcountSingle_Cursive-Regular": require("@/assets/fonts/BitcountSingle_Cursive-Regular.ttf"),
 	});
 
+	const insets = useSafeAreaInsets();
+
 	if (!fontsLoaded && !error) return <SplashScreenController />;
 
 	return (
@@ -85,6 +107,11 @@ export default function RootLayout() {
 				<AuthProvider>
 					<SplashScreenController />
 					<RootNavigator />
+					<Toast
+						config={toastConfig}
+						visibilityTime={2000}
+						topOffset={insets.top}
+					/>
 					<StatusBar style="light" />
 				</AuthProvider>
 			</ThemeProvider>

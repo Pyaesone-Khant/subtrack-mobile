@@ -14,6 +14,7 @@ type SelectBoxProps = {
 	value: string | number | undefined;
 	onChange: (value: string) => void;
 	title?: string;
+	disabled?: boolean;
 } & Omit<PickerProps, "onValueChange" | "selectedValue" | "itemStyle">;
 
 export function SelectBox({
@@ -21,6 +22,7 @@ export function SelectBox({
 	value,
 	onChange,
 	title,
+	disabled,
 	...props
 }: SelectBoxProps) {
 	const [opened, setOpened] = useState(false);
@@ -48,7 +50,9 @@ export function SelectBox({
 					paddingBlock: 12,
 					paddingHorizontal: 12,
 					borderRadius: 8,
+					opacity: disabled ? 0.6 : 1,
 				}}
+				disabled={disabled}
 			>
 				<View
 					style={{
@@ -60,9 +64,11 @@ export function SelectBox({
 					<CustomText
 						style={{
 							color: COLORS.text.primary,
+							maxWidth: "90%",
 						}}
+						numberOfLines={1}
 					>
-						{displayedLabel}
+						{displayedLabel || "Select Inbound"}
 					</CustomText>
 
 					<Ionicons
