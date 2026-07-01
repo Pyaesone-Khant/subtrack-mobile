@@ -55,7 +55,11 @@ export default function FormPage() {
 					},
 				}}
 			/>
-			<SubscriptionForm state={state} actions={actions} />
+			<SubscriptionForm
+				state={state}
+				actions={actions}
+				isEditing={!!subscription}
+			/>
 		</ScreenWrapper>
 	);
 }

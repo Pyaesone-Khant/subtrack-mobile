@@ -80,6 +80,7 @@ export function RHFInput<T extends FieldValues>({
 							paddingHorizontal: 12,
 							borderRadius: 8,
 							fontSize: 16,
+							opacity: inputProps?.editable === false ? 0.6 : 1,
 							...inputProps?.style,
 						}}
 						placeholderTextColor={

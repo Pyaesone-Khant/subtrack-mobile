@@ -9,7 +9,8 @@ import { CustomText, RHFInput, RNUIDatePicker, SelectBox } from "../common";
 export function SubscriptionForm({
 	state,
 	actions: { setValue },
-}: ReturnType<typeof useSubscriptionLogic>) {
+	isEditing,
+}: ReturnType<typeof useSubscriptionLogic> & { isEditing: boolean }) {
 	const {
 		control,
 		currentEndDate,
@@ -75,6 +76,7 @@ export function SubscriptionForm({
 								dayjs(date).format("YYYY-MM-DD"),
 							)
 						}
+						disabled={true}
 					/>
 				</View>
 				<View
@@ -150,6 +152,7 @@ export function SubscriptionForm({
 						setValue("duration_months", Number(month))
 					}
 					title="Select Plan"
+					disabled={isEditing}
 				/>
 			</View>
 
@@ -177,7 +180,8 @@ export function SubscriptionForm({
 					onChange={(id: string | number) =>
 						setValue("server_id", id.toString())
 					}
-					title="Select Plan"
+					title="Select Server"
+					disabled={isEditing}
 				/>
 			</View>
 
@@ -205,8 +209,8 @@ export function SubscriptionForm({
 					onChange={(id: string | number) =>
 						setValue("inbound_id", Number(id))
 					}
-					title="Select Plan"
-					disabled={!server_id || !inbounds?.length}
+					title="Select Inbound"
+					disabled={!server_id || !inbounds?.length || isEditing}
 				/>
 			</View>
 
@@ -263,6 +267,7 @@ export function SubscriptionForm({
 							placeholder: "eg. 5000",
 							inputMode: "numeric",
 							keyboardType: "number-pad",
+							editable: !isEditing,
 						}}
 					/>
 				</View>
