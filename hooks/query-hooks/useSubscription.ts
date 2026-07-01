@@ -94,7 +94,7 @@ export function useSaveSubscription() {
                 queryKey: ["subscriptions"]
             });
             queryClient.invalidateQueries({
-                queryKey: ["get-dashboard-stats"]
+                queryKey: ["get-dashboard-data"]
             });
         }
     })
@@ -142,9 +142,70 @@ export function useDeleteSubscription() {
                 queryKey: ["subscriptions"]
             });
             queryClient.invalidateQueries({
-                queryKey: ["get-dashboard-stats"]
+                queryKey: ["get-dashboard-data"]
             });
         },
     })
 
+}
+
+export function useSubstituteKey() {
+    return useMutation({
+        mutationKey: ["substitute-key"],
+        mutationFn: async (payload: Pick<Subscription, "username" | "id" | "start_date" | "end_date" | "inbound_id"> & {
+            old_key_domain?: string | null;
+            old_inbound_id?: number | null;
+            old_client_email?: string | null;
+            server: Server
+        }) => {
+
+            const { username, id, start_date, end_date, inbound_id, old_client_email, old_inbound_id, old_key_domain, server } = payload;
+
+            if (old_key_domain && old_inbound_id) {
+                try {
+                    const { data: serverRow } = await supabase
+                        .from("servers")
+                        .select("port")
+                        .eq("hostname", old_key_domain)
+                        .single();
+
+                    if (serverRow?.port) {
+                        const oldXuiServer: XuiServer = {
+                            hostname: old_key_domain,
+                            port: serverRow.port,
+                        };
+                        const emailToDelete = old_client_email || `${username}-${start_date}`;
+                        await deleteXuiClient(emailToDelete, oldXuiServer);
+                    }
+                } catch (err) {
+                    console.error("3x-ui old client deletion failed (ignored):", err);
+                }
+            }
+
+            // 2. Create the 3x-ui client on the new/selected server
+            const xuiServer: XuiServer = {
+                hostname: server.hostname,
+                port: server.port,
+            };
+
+            const newClientEmail = generateClientEmail(username, start_date);
+            const ssKey = await createXuiClient(end_date, xuiServer, inbound_id!, newClientEmail);
+
+            const { error, data } = await supabase
+                .from("subscriptions")
+                .update({
+                    key_domain: server.hostname,
+                    inbound_id,
+                    ss_key: ssKey,
+                    client_email: newClientEmail,
+                    updated_at: new Date().toISOString(),
+                })
+                .eq("id", id)
+                .select("*")
+                .single();
+
+            if (error) throw error;
+            return data as Subscription;
+        }
+    })
 }

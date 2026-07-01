@@ -68,12 +68,14 @@ export function CustomButton({
 						: labelStyle?.color || COLORS.text.white,
 				})}
 			<CustomText
-				style={{
-					...labelStyle,
-					color: danger
-						? COLORS.danger.default
-						: labelStyle?.color || COLORS.text.white,
-				}}
+				style={[
+					labelStyle,
+					{
+						color: danger
+							? COLORS.danger.default
+							: labelStyle?.color || COLORS.text.white,
+					},
+				]}
 			>
 				{children}
 			</CustomText>

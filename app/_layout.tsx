@@ -81,6 +81,13 @@ function RootNavigator() {
 						animation: "simple_push",
 					}}
 				/>
+				<Stack.Screen
+					name="subscriptions/substitute"
+					options={{
+						headerShown: false,
+						animation: "simple_push",
+					}}
+				/>
 			</Stack.Protected>
 			<Stack.Protected guard={!isLoggedIn}>
 				<Stack.Screen name="login" options={{ headerShown: false }} />

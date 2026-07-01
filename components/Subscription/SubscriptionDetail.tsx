@@ -1,11 +1,12 @@
 import { COLORS } from "@/constants";
 import { numberFormatter } from "@/utils/numberFormatter";
-import { AntDesign } from "@expo/vector-icons";
+import { AntDesign, MaterialIcons } from "@expo/vector-icons";
 import dayjs from "dayjs";
 import { router, useLocalSearchParams } from "expo-router";
 import React, { useState } from "react";
 import { View } from "react-native";
 import {
+	CustomButton,
 	CustomText,
 	IconButton,
 	PaymentLogo,
@@ -61,8 +62,32 @@ export function SubscriptionDetail() {
 				<View
 					style={{
 						paddingTop: 12,
+						flexDirection: "row",
+						gap: 12,
 					}}
 				>
+					<CustomButton
+						onPress={() => {
+							router.push({
+								pathname: `/subscriptions/substitute`,
+								params: {
+									subscription: JSON.stringify(subscription),
+								},
+							});
+						}}
+						leftIcon={<MaterialIcons name="autorenew" size={20} />}
+						buttonStyle={{
+							flex: 1,
+							paddingHorizontal: 0,
+							backgroundColor: COLORS.warning.bg,
+							borderColor: COLORS.warning.bg,
+						}}
+						labelStyle={{
+							color: COLORS.warning.default,
+						}}
+					>
+						Substitute
+					</CustomButton>
 					<DeleteSubscriptionModal {...subscription} />
 				</View>
 			}
