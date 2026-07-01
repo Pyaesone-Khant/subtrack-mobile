@@ -11,9 +11,16 @@ import { useShowToast } from "@/hooks/useShowToast";
 import dayjs, { Dayjs } from "dayjs";
 import { File } from "expo-file-system";
 import { router } from "expo-router";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { View } from "react-native";
+import Toast from "react-native-toast-message";
+
+const UPDATE_VALIDATE_KEYS: (keyof Expense)[] = [
+	"amount",
+	"date",
+	"description",
+];
 
 export function ExpenseForm({
 	defaultValues,
@@ -30,6 +37,13 @@ export function ExpenseForm({
 			date: defaultValues?.date || dayjs().format("YYYY-MM-DD"),
 		},
 	});
+
+	const uploadedInvoice = useMemo(() => {
+		if (defaultValues?.invoice_url) {
+			const splitted_array = defaultValues?.invoice_url?.split("/");
+			return splitted_array[splitted_array?.length - 1];
+		}
+	}, [defaultValues]);
 
 	const [file, setFile] = useState<File | undefined>(undefined);
 
@@ -59,6 +73,19 @@ export function ExpenseForm({
 			...data,
 			invoice_url,
 		};
+
+		const isUnchanged = UPDATE_VALIDATE_KEYS.every(
+			(key) => defaultValues?.[key] === (data as Partial<Expense>)[key],
+		);
+
+		// validation for update (data with unchanged value doesn't need to make an api req)
+		if (isUnchanged && !file) {
+			Toast.show({
+				type: "warning",
+				text2: "Unchanged data!",
+			});
+			return;
+		}
 
 		if (file) {
 			uploadFileMutation.mutate(file, {
@@ -161,6 +188,16 @@ export function ExpenseForm({
 					onChange={(file) => setFile(file)}
 					uploading={uploadFileMutation.isPending}
 				/>
+				{uploadedInvoice && !file && (
+					<CustomText
+						style={{
+							color: COLORS.text.secondary,
+							fontSize: 14,
+						}}
+					>
+						{uploadedInvoice}
+					</CustomText>
+				)}
 			</View>
 
 			<View

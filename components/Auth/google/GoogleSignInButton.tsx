@@ -6,7 +6,6 @@ import { CustomButton } from "@/components/common";
 import { COLORS } from "@/constants";
 import { AntDesign } from "@expo/vector-icons";
 import * as WebBrowser from "expo-web-browser";
-import { Alert } from "react-native";
 import Toast from "react-native-toast-message";
 
 WebBrowser.maybeCompleteAuthSession();
@@ -65,10 +64,10 @@ export default function GoogleSignInButton() {
 			} else {
 				console.error("onSignInButtonPress - setSession - failed");
 				// sign in/up failed
-				Alert.alert(
-					"Sign In Failed!",
-					"Failed to sign in with google. Please try again later!",
-				);
+				Toast.show({
+					type: "error",
+					text2: "Failed to sign in with google. Please try again later!",
+				});
 			}
 		}
 	}

@@ -2,6 +2,7 @@ import dayjs from "dayjs";
 import { router } from "expo-router";
 import { useEffect, useMemo } from "react";
 import { useForm } from "react-hook-form";
+import Toast from "react-native-toast-message";
 import { useGetPricingPlans } from "./query-hooks/usePricingPlan";
 import { useGetServers, useXuiInbounds } from './query-hooks/useServer';
 import { useSaveSubscription } from './query-hooks/useSubscription';
@@ -22,6 +23,8 @@ type SubscriptionFormType = {
     | "inbound_id"
     | "key_domain"
 >;
+
+const VALIDATE_KEYS: (keyof Subscription)[] = ["username", "start_date", "end_date", "fee", "payment_method", "duration_months", "discount", "inbound_id", "key_domain"]
 
 export function useSubscriptionLogic({
     defaultValues,
@@ -114,24 +117,34 @@ export function useSubscriptionLogic({
     })
 
     const onSubmit = (data: SubscriptionFormType) => {
-        const payload = {
-            id: defaultValues?.id,
-            ...data,
-            server,
-        }
 
-        mutate(payload, {
-            onSuccess: (data) => {
-                setTimeout(() => {
-                    router.replace({
-                        pathname: `/subscriptions/detail`,
-                        params: {
-                            subscription: JSON.stringify(data)
-                        }
-                    })
-                }, 500);
+        const isUnchanged = VALIDATE_KEYS.every((key) => defaultValues[key] === (data as Partial<Subscription>)[key]);
+
+        if (isUnchanged) {
+            Toast.show({
+                type: "warning",
+                text2: "Unchanged data!"
+            })
+        } else {
+            const payload = {
+                id: defaultValues?.id,
+                ...data,
+                server,
             }
-        })
+
+            mutate(payload, {
+                onSuccess: (data) => {
+                    setTimeout(() => {
+                        router.replace({
+                            pathname: `/subscriptions/detail`,
+                            params: {
+                                subscription: JSON.stringify(data)
+                            }
+                        })
+                    }, 500);
+                }
+            })
+        }
     };
 
     return {

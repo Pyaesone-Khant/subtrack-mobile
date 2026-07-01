@@ -4,7 +4,10 @@ import { useShowToast } from "@/hooks/useShowToast";
 import { router } from "expo-router";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { View } from "react-native";
+import Toast from "react-native-toast-message";
 import { CustomButton, RHFInput } from "../common";
+
+const UPDATE_VALIDATE_KEYS: (keyof MonthlyPrice)[] = ["month_count", "price"];
 
 export function PricingPlanForm({
 	defaultValues,
@@ -36,6 +39,19 @@ export function PricingPlanForm({
 			id: defaultValues?.id,
 			...data,
 		};
+
+		const isUnchanged = UPDATE_VALIDATE_KEYS.every(
+			(key) =>
+				defaultValues?.[key] === (data as Partial<MonthlyPrice>)[key],
+		);
+
+		if (isUnchanged) {
+			Toast.show({
+				type: "warning",
+				text2: "Data unchanged!",
+			});
+			return;
+		}
 
 		mutate(payload, {
 			onSuccess: () => {

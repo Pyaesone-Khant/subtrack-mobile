@@ -10,7 +10,9 @@ export function SubscriptionForm({
 	state,
 	actions: { setValue },
 	isEditing,
-}: ReturnType<typeof useSubscriptionLogic> & { isEditing: boolean }) {
+}: ReturnType<typeof useSubscriptionLogic> & {
+	isEditing?: boolean;
+}) {
 	const {
 		control,
 		currentEndDate,
@@ -267,7 +269,7 @@ export function SubscriptionForm({
 							placeholder: "eg. 5000",
 							inputMode: "numeric",
 							keyboardType: "number-pad",
-							editable: !isEditing,
+							editable: false,
 						}}
 					/>
 				</View>
