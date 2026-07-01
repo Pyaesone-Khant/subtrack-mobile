@@ -8,13 +8,18 @@ import { COLORS } from "@/constants";
 import { useGetMonthlyReports } from "@/hooks/query-hooks/useReport";
 import dayjs from "dayjs";
 import { useMemo, useState } from "react";
-import { View } from "react-native";
+import { RefreshControl, View } from "react-native";
 import { MonthlyReport } from "./MonthlyReport";
 import { MonthPicker } from "./MonthPicker";
 import { ReportTable } from "./ReportTable";
 
 export function Report() {
-	const { data: reports = [], isLoading } = useGetMonthlyReports();
+	const {
+		data: reports = [],
+		isLoading,
+		refetch,
+		isRefetching,
+	} = useGetMonthlyReports();
 
 	const [selectedMonth, setSelectedMonth] = useState(dayjs());
 
@@ -32,7 +37,16 @@ export function Report() {
 	if (isLoading) return <ScreenLoader />;
 
 	return (
-		<ScreenWrapper>
+		<ScreenWrapper
+			ScrollViewProps={{
+				refreshControl: (
+					<RefreshControl
+						refreshing={isRefetching}
+						onRefresh={refetch}
+					/>
+				),
+			}}
+		>
 			<View
 				style={{
 					backgroundColor: COLORS.bg.primary,

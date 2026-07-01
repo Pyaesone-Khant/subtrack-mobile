@@ -29,7 +29,7 @@ export function MonthlyReport({ report }: { report: MonthlyReport }) {
 		Expenses: report?.total_expenses || 0,
 	};
 
-	if (!report) {
+	if (!report || !pieChartData?.length) {
 		return (
 			<View
 				style={{

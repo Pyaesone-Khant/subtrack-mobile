@@ -4,7 +4,7 @@ import { AntDesign } from "@expo/vector-icons";
 import dayjs, { Dayjs } from "dayjs";
 import { router } from "expo-router";
 import { useState } from "react";
-import { View } from "react-native";
+import { RefreshControl, View } from "react-native";
 import {
 	CustomText,
 	IconButton,
@@ -18,10 +18,24 @@ import { ExpenseCard } from "./ExpenseCard";
 export function Expenses() {
 	const [selectedMonth, setSelectedMonth] = useState<Dayjs>(dayjs());
 
-	const { data: expenses = [], isLoading } = useGetExpenses(selectedMonth);
+	const {
+		data: expenses = [],
+		isLoading,
+		isRefetching,
+		refetch,
+	} = useGetExpenses(selectedMonth);
 
 	return (
-		<ScreenWrapper>
+		<ScreenWrapper
+			ScrollViewProps={{
+				refreshControl: (
+					<RefreshControl
+						refreshing={isRefetching}
+						onRefresh={refetch}
+					/>
+				),
+			}}
+		>
 			<View
 				style={{
 					backgroundColor: COLORS.bg.primary,

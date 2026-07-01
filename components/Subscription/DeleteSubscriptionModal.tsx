@@ -39,7 +39,9 @@ export function DeleteSubscriptionModal(props: Subscription) {
 		mutate(payload, {
 			onSuccess: () => {
 				onClose();
-				router.back();
+				router.replace({
+					pathname: "/(tabs)/subscriptions",
+				});
 			},
 		});
 	};
@@ -50,6 +52,10 @@ export function DeleteSubscriptionModal(props: Subscription) {
 				leftIcon={<AntDesign name="delete" size={16} />}
 				onPress={() => setOpened(true)}
 				danger
+				buttonStyle={{
+					flex: 1,
+					paddingHorizontal: 0,
+				}}
 			>
 				Delete
 			</CustomButton>
