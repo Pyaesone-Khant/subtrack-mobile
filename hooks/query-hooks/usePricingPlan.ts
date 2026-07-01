@@ -42,7 +42,6 @@ export function useSavePricingPlan() {
         },
         onSuccess: () => {
             queryClient.invalidateQueries({ queryKey: ["pricing"] });
-            router.back()
         },
     });
 }

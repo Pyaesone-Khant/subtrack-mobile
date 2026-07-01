@@ -1,7 +1,7 @@
 import { COLORS } from "@/constants";
 import { useSavePricingPlan } from "@/hooks/query-hooks/usePricingPlan";
+import { useShowToast } from "@/hooks/useShowToast";
 import { router } from "expo-router";
-import { useEffect } from "react";
 import { SubmitHandler, useForm } from "react-hook-form";
 import { View } from "react-native";
 import { CustomButton, RHFInput } from "../common";
@@ -13,19 +13,21 @@ export function PricingPlanForm({
 	defaultValues: MonthlyPrice | undefined;
 	isEditing: boolean;
 }) {
-	const { control, handleSubmit, setValues } =
-		useForm<Pick<MonthlyPrice, "month_count" | "price">>();
+	const { control, handleSubmit } = useForm<
+		Pick<MonthlyPrice, "month_count" | "price">
+	>({
+		defaultValues: defaultValues,
+	});
 
-	useEffect(() => {
-		if (defaultValues !== undefined) {
-			setValues({
-				month_count: defaultValues?.month_count,
-				price: defaultValues?.price,
-			});
-		}
-	}, [defaultValues]);
+	const { mutate, isPending, isSuccess, isError, error } =
+		useSavePricingPlan();
 
-	const { mutate, isPending } = useSavePricingPlan();
+	useShowToast({
+		isError,
+		isSuccess,
+		errorMsg: error?.message,
+		successMsg: isEditing ? "Plan updated!" : "Plan created!",
+	});
 
 	const onSubmit: SubmitHandler<
 		Pick<MonthlyPrice, "month_count" | "price">
@@ -35,7 +37,14 @@ export function PricingPlanForm({
 			...data,
 		};
 
-		mutate(payload);
+		mutate(payload, {
+			onSuccess: () => {
+				// wait for toast to finish!
+				setTimeout(() => {
+					router.back();
+				}, 500);
+			},
+		});
 	};
 
 	return (

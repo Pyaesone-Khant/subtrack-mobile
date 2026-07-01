@@ -4,6 +4,7 @@ import { supabase } from "@/services/supabase";
 import { AntDesign } from "@expo/vector-icons";
 import { useState } from "react";
 import { View } from "react-native";
+import Toast from "react-native-toast-message";
 
 export function SignOutButton() {
 	const [opened, setOpened] = useState(false);
@@ -15,10 +16,16 @@ export function SignOutButton() {
 			const { error } = await supabase.auth.signOut();
 
 			if (error) {
-				console.error("Error signing out:", error);
+				Toast.show({
+					type: "error",
+					text2: error?.message || "Logout Failed!",
+				});
 			}
-		} catch (error) {
-			console.log(error);
+		} catch (_) {
+			Toast.show({
+				type: "error",
+				text2: "Logout Failed!",
+			});
 		} finally {
 			setLoading(false);
 		}

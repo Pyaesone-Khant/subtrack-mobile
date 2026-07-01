@@ -6,6 +6,7 @@ import {
 } from "@/components/common";
 import { COLORS } from "@/constants";
 import { useDeleteExpense } from "@/hooks/query-hooks/useExpense";
+import { useShowToast } from "@/hooks/useShowToast";
 import { numberFormatter } from "@/utils/numberFormatter";
 import { AntDesign } from "@expo/vector-icons";
 import dayjs from "dayjs";
@@ -19,7 +20,14 @@ export function DeleteExpenseModal({ expense }: { expense: Expense }) {
 
 	const onClose = () => setOpened(false);
 
-	const { mutate, isPending } = useDeleteExpense();
+	const { mutate, isPending, isError, isSuccess, error } = useDeleteExpense();
+
+	useShowToast({
+		isError,
+		isSuccess,
+		errorMsg: error?.message,
+		successMsg: "Expense deleted!",
+	});
 
 	const handleDeletePlan = () => {
 		mutate(id, {

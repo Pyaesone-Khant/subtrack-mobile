@@ -53,7 +53,7 @@ export function CustomButton({
 					alignItems: "center",
 					justifyContent: "center",
 					borderRadius: 8,
-					opacity: disabled ? 0.4 : 1,
+					opacity: disabled || loading ? 0.4 : 1,
 				},
 				buttonStyle,
 			]}

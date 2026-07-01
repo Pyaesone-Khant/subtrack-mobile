@@ -1,6 +1,7 @@
 import { COLORS } from "@/constants";
 import * as Clipboard from "expo-clipboard";
 import { TouchableOpacity, View } from "react-native";
+import Toast from "react-native-toast-message";
 import { CustomModal, CustomText } from "../common";
 
 export function SSKeyModal(
@@ -10,7 +11,12 @@ export function SSKeyModal(
 
 	const copyToClipboard = async () => {
 		if (!ss_key) return;
-		await Clipboard.setStringAsync(ss_key?.toString());
+		await Clipboard.setStringAsync(ss_key?.toString()).then((res) => {
+			Toast.show({
+				type: "success",
+				text2: "Key copied to clipboard!",
+			});
+		});
 	};
 
 	return (

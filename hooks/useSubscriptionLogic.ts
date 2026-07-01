@@ -122,12 +122,14 @@ export function useSubscriptionLogic({
 
         mutate(payload, {
             onSuccess: (data) => {
-                router.replace({
-                    pathname: `/subscriptions/detail`,
-                    params: {
-                        subscription: JSON.stringify(data)
-                    }
-                })
+                setTimeout(() => {
+                    router.replace({
+                        pathname: `/subscriptions/detail`,
+                        params: {
+                            subscription: JSON.stringify(data)
+                        }
+                    })
+                }, 500);
             }
         })
     };

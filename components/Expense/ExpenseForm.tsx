@@ -7,6 +7,7 @@ import {
 } from "@/components/common";
 import { COLORS } from "@/constants";
 import { useSaveExpense, useUploadFile } from "@/hooks/query-hooks/useExpense";
+import { useShowToast } from "@/hooks/useShowToast";
 import dayjs, { Dayjs } from "dayjs";
 import { File } from "expo-file-system";
 import { router } from "expo-router";
@@ -33,8 +34,20 @@ export function ExpenseForm({
 	const [file, setFile] = useState<File | undefined>(undefined);
 
 	const saveExpenseMutation = useSaveExpense();
+	useShowToast({
+		isError: saveExpenseMutation.isError,
+		isSuccess: saveExpenseMutation.isSuccess,
+		errorMsg: saveExpenseMutation.error?.message,
+		successMsg: isEditing ? "Expense Updated" : "Expense created!",
+	});
 
 	const uploadFileMutation = useUploadFile();
+	useShowToast({
+		isError: uploadFileMutation.isError,
+		isSuccess: uploadFileMutation.isSuccess,
+		errorMsg: uploadFileMutation.error?.message,
+		successMsg: "File uploaded!",
+	});
 
 	const onSubmit: SubmitHandler<
 		Pick<Expense, "amount" | "date" | "description">
@@ -50,11 +63,28 @@ export function ExpenseForm({
 		if (file) {
 			uploadFileMutation.mutate(file, {
 				onSuccess: (invoice_url) => {
-					saveExpenseMutation.mutate({ ...payload, invoice_url });
+					saveExpenseMutation.mutate(
+						{ ...payload, invoice_url },
+						{
+							onSuccess: () => {
+								// wait for toast to finish
+								setTimeout(() => {
+									router.back();
+								}, 500);
+							},
+						},
+					);
 				},
 			});
 		} else {
-			saveExpenseMutation.mutate(payload);
+			saveExpenseMutation.mutate(payload, {
+				onSuccess: () => {
+					// wait for toast to finish
+					setTimeout(() => {
+						router.back();
+					}, 500);
+				},
+			});
 		}
 	};
 

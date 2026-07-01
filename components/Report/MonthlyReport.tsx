@@ -29,6 +29,28 @@ export function MonthlyReport({ report }: { report: MonthlyReport }) {
 		Expenses: report?.total_expenses || 0,
 	};
 
+	if (!report) {
+		return (
+			<View
+				style={{
+					minHeight: 200,
+					justifyContent: "center",
+				}}
+			>
+				<CustomText
+					style={{
+						textAlign: "center",
+						color: COLORS.text.secondary,
+						fontSize: 14,
+						paddingHorizontal: 20,
+					}}
+				>
+					Currently, there is no report available for this Month.
+				</CustomText>
+			</View>
+		);
+	}
+
 	return (
 		<View>
 			<View

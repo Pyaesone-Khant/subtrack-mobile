@@ -3,7 +3,6 @@ import { supabase } from "@/services/supabase";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import dayjs, { Dayjs } from "dayjs";
 import { File } from "expo-file-system";
-import { router } from "expo-router";
 
 export function useGetExpenses(month: Dayjs) {
 
@@ -44,7 +43,6 @@ export function useSaveExpense() {
             queryClient.invalidateQueries({ queryKey: ["expenses"] });
             queryClient.invalidateQueries({ queryKey: ["monthlyReports"] });
             queryClient.invalidateQueries({ queryKey: ["dashboardStats"] });
-            router.back()
         },
     });
 }

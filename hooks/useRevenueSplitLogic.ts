@@ -6,11 +6,11 @@ import {
     useGetShareholders,
     useSplitRevenue,
 } from "./query-hooks/useReport";
+import { useShowToast } from "./useShowToast";
 
 export function useRevenueSplitLogic(
     report: MonthlyReport | null,
 ) {
-    // const { showToast } = useToast();
     const isSplit = report?.split_status === "split";
 
     const { data: shareholders = [], isLoading: loadingShareholders } =
@@ -36,6 +36,13 @@ export function useRevenueSplitLogic(
 
     const splitMutation = useSplitRevenue();
 
+    useShowToast({
+        isError: splitMutation.isError,
+        isSuccess: splitMutation.isSuccess,
+        errorMsg: splitMutation.error?.message,
+        successMsg: "Revenue split successfully!"
+    })
+
     function handleConfirmSplit() {
         if (Math.abs(totalPercentage - 100) > 0.01) {
             Alert.alert("Shareholder percentages must total 100%", "error");
@@ -44,15 +51,7 @@ export function useRevenueSplitLogic(
         if (!report) return;
 
         splitMutation.mutate(
-            { report, previewSplits },
-            {
-                onSuccess: () => {
-                    Alert.alert("Success", "Revenue split completed!");
-                },
-                onError: (err: Error) => {
-                    Alert.alert("Error", err.message || "Failed to split revenue");
-                },
-            },
+            { report, previewSplits }
         );
     }
 

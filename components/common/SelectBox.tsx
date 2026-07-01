@@ -93,7 +93,6 @@ export function SelectBox({
 				<Picker
 					selectedValue={value}
 					onValueChange={(itemValue, itemIndex) => {
-						console.log(itemValue);
 						onChange(itemValue.toString());
 					}}
 					mode="dialog"

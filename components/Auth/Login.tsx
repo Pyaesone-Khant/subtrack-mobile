@@ -1,17 +1,19 @@
 import { CustomText } from "@/components/common";
 import { COLORS } from "@/constants";
-import { View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import { ScrollView, View } from "react-native";
 import GoogleSignInButton from "./google/GoogleSignInButton";
 import { LoginForm } from "./Login/LoginForm";
 
 export function Login() {
 	return (
-		<SafeAreaView
-			style={{
-				justifyContent: "center",
+		<ScrollView
+			contentContainerStyle={{
 				flex: 1,
+				justifyContent: "center",
 			}}
+			automaticallyAdjustKeyboardInsets
+			automaticallyAdjustContentInsets
+			showsVerticalScrollIndicator={false}
 		>
 			<View
 				style={{
@@ -60,6 +62,6 @@ export function Login() {
 				</View>
 				<LoginForm />
 			</View>
-		</SafeAreaView>
+		</ScrollView>
 	);
 }

@@ -2,7 +2,8 @@ import { CustomButton, RHFInput } from "@/components/common";
 import { supabase } from "@/services/supabase";
 import { useState } from "react";
 import { SubmitHandler, useForm } from "react-hook-form";
-import { Alert, View } from "react-native";
+import { View } from "react-native";
+import Toast from "react-native-toast-message";
 
 type LoginFormData = {
 	email: string;
@@ -19,10 +20,16 @@ export function LoginForm() {
 			const { error } = await supabase.auth.signInWithPassword(data);
 
 			if (error) {
-				Alert.alert("Sign In Failed!", error.message);
+				Toast.show({
+					type: "error",
+					text2: error?.message,
+				});
 			}
-		} catch (error) {
-			console.log(error);
+		} catch (_) {
+			Toast.show({
+				type: "error",
+				text2: "Login Failed!",
+			});
 		} finally {
 			setLoading(false);
 		}

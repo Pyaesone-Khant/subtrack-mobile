@@ -1,6 +1,6 @@
 import { COLORS } from "@/constants";
 import { BottomTabBarProps } from "expo-router/build/react-navigation/bottom-tabs";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { LayoutChangeEvent, TouchableOpacity, View } from "react-native";
 import Animated, {
 	useAnimatedStyle,
@@ -21,6 +21,12 @@ export function TabBar({ state, descriptors, navigation }: BottomTabBarProps) {
 	};
 
 	const tabPositionX = useSharedValue(0);
+
+	useEffect(() => {
+		tabPositionX.value = withSpring(buttonWidth * state.index, {
+			duration: 3,
+		} as any);
+	}, [state.index, buttonWidth, tabPositionX]);
 
 	const animatedStyle = useAnimatedStyle(() => {
 		return {

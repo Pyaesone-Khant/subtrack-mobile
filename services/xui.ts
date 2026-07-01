@@ -61,8 +61,6 @@ export async function xuiListInbounds(server: XuiServer): Promise<XuiInbound[]> 
 
     const res = await xuiFetch(server, '/panel/api/inbounds/list');
 
-    console.log("fetch response: ", res);
-
     if (!res.ok) throw new Error(`3x-ui listInbounds failed: ${res.status}`);
 
     const body = await res.json();

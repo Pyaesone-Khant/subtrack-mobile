@@ -57,7 +57,15 @@ export function SubscriptionDetail() {
 					paddingBottom: 0,
 				},
 			}}
-			bottomStickyItem={<DeleteSubscriptionModal {...subscription} />}
+			bottomStickyItem={
+				<View
+					style={{
+						paddingTop: 12,
+					}}
+				>
+					<DeleteSubscriptionModal {...subscription} />
+				</View>
+			}
 		>
 			<ScreenTitle
 				title={"Subscription Detail"}

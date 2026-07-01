@@ -1,5 +1,6 @@
 import { COLORS } from "@/constants";
 import { useDeletePricingPlan } from "@/hooks/query-hooks/usePricingPlan";
+import { useShowToast } from "@/hooks/useShowToast";
 import { numberFormatter } from "@/utils/numberFormatter";
 import { AntDesign } from "@expo/vector-icons";
 import { useState } from "react";
@@ -13,7 +14,15 @@ export function DeletePlanModal({ plan }: { plan: MonthlyPrice }) {
 
 	const onClose = () => setOpened(false);
 
-	const { mutate, isPending } = useDeletePricingPlan();
+	const { mutate, isPending, isSuccess, isError, error } =
+		useDeletePricingPlan();
+
+	useShowToast({
+		isError,
+		isSuccess,
+		errorMsg: error?.message,
+		successMsg: "Plan deleted!",
+	});
 
 	const handleDeletePlan = () => {
 		mutate(id, {

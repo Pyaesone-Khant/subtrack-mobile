@@ -7,6 +7,7 @@ import { COLORS } from "@/constants";
 import { AntDesign } from "@expo/vector-icons";
 import * as WebBrowser from "expo-web-browser";
 import { Alert } from "react-native";
+import Toast from "react-native-toast-message";
 
 WebBrowser.maybeCompleteAuthSession();
 
@@ -47,7 +48,10 @@ export default function GoogleSignInButton() {
 			`${expo.scheme}://google-auth`,
 			{ showInRecents: true },
 		).catch((err) => {
-			console.log(err);
+			Toast.show({
+				type: "error",
+				text2: err?.message || err,
+			});
 		});
 
 		if (result && result.type === "success") {
