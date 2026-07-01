@@ -63,11 +63,6 @@ export function Subscriptions() {
 			>
 				<ScreenTitle
 					title="Subscriptions"
-					ViewProps={{
-						style: {
-							paddingBottom: 12,
-						},
-					}}
 					extra={
 						<IconButton
 							onPress={() => {
@@ -75,7 +70,6 @@ export function Subscriptions() {
 									pathname: `/subscriptions/form`,
 								});
 							}}
-							size={10}
 							backgroundColor={COLORS.accent.default}
 						>
 							<AntDesign name="plus" size={18} />
