@@ -1,5 +1,5 @@
-import { ScreenTitle, ScreenWrapper } from "@/components/common";
-import { SubstituteKeyForm } from "@/components/Subscription";
+import { ScreenTitle, ScreenWrapper } from "@/components/common/index";
+import { SubstituteKeyForm } from "@/components/Subscription/index";
 import { useLocalSearchParams } from "expo-router";
 
 export default function Substitute() {

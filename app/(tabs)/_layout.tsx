@@ -1,4 +1,4 @@
-import { TabBar } from "@/components/common";
+import { TabBar } from "@/components/common/index";
 import { Ionicons } from "@expo/vector-icons";
 import { Tabs } from "expo-router";
 import { ActivityIndicator, View } from "react-native";

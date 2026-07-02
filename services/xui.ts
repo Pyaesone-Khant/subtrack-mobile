@@ -10,8 +10,17 @@ function proxyUrl(server: XuiServer, apiPath: string): string {
 }
 
 function getApiToken(server: XuiServer): string | undefined {
-    const label = server.hostname.slice(0, 3);
-    return process.env[`EXPO_PUBLIC_${label.toUpperCase()}_PANEL_API_TOKEN`];
+    const label = server.hostname.slice(0, 3).toUpperCase();
+    
+    // In Expo production builds, process.env variables are statically inline-replaced by Babel.
+    // Dynamic access like process.env[`EXPO_PUBLIC_${label}_PANEL_API_TOKEN`] evaluates to undefined.
+    // We must explicitly write out the full process.env variable names.
+    switch (label) {
+        case 'SK1': return process.env.EXPO_PUBLIC_SK1_PANEL_API_TOKEN;
+        case 'SK2': return process.env.EXPO_PUBLIC_SK2_PANEL_API_TOKEN;
+        case 'ES8': return process.env.EXPO_PUBLIC_ES8_PANEL_API_TOKEN;
+        default: return undefined;
+    }
 }
 
 async function xuiFetch(server: XuiServer, apiPath: string, options: RequestInit = {}): Promise<Response> {

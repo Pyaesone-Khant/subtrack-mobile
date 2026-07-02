@@ -1,4 +1,4 @@
-import { CustomToast } from "@/components/common";
+import { CustomToast } from "@/components/common/index";
 import { SplashScreenController } from "@/components/common/SplashScreenController";
 import { COLORS } from "@/constants";
 import { queryClient } from "@/constants/query-client";

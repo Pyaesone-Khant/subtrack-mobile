@@ -118,7 +118,7 @@ export function useSubscriptionLogic({
 
     const onSubmit = (data: SubscriptionFormType) => {
 
-        const isUnchanged = VALIDATE_KEYS.every((key) => defaultValues[key] === (data as Partial<Subscription>)[key]);
+        const isUnchanged = defaultValues !== undefined ? VALIDATE_KEYS.every((key) => (defaultValues[key] === (data as Partial<Subscription>)[key])) : false;
 
         if (isUnchanged) {
             Toast.show({

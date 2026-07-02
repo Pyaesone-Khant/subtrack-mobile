@@ -1,4 +1,4 @@
-import { SubscriptionDetail } from "@/components/Subscription";
+import { SubscriptionDetail } from "@/components/Subscription/index";
 
 export default function detail() {
 	return <SubscriptionDetail />;

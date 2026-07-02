@@ -1,5 +1,5 @@
-import { CustomButton, ScreenTitle, ScreenWrapper } from "@/components/common";
-import { SubscriptionForm } from "@/components/Subscription";
+import { CustomButton, ScreenTitle, ScreenWrapper } from "@/components/common/index";
+import { SubscriptionForm } from "@/components/Subscription/index";
 import { useSubscriptionLogic } from "@/hooks/useSubscriptionLogic";
 import { useLocalSearchParams } from "expo-router";
 import { View } from "react-native";

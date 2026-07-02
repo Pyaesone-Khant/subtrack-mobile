@@ -1,4 +1,4 @@
-import { ReportDetail } from "@/components/Report";
+import { ReportDetail } from "@/components/Report/index";
 
 export default function detail() {
 	return <ReportDetail />;

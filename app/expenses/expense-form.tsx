@@ -1,5 +1,5 @@
-import { ScreenTitle, ScreenWrapper } from "@/components/common";
-import { ExpenseForm } from "@/components/Expense";
+import { ScreenTitle, ScreenWrapper } from "@/components/common/index";
+import { ExpenseForm } from "@/components/Expense/index";
 import { useLocalSearchParams } from "expo-router";
 
 export default function ExpenseFormPage() {
