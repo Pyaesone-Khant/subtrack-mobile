@@ -6,5 +6,8 @@ module.exports = defineConfig([
   expoConfig,
   {
     ignores: ['dist/*'],
+    rules: {
+      "typescript-eslint.io/rules/no-require-imports": "off"
+    }
   },
 ]);
